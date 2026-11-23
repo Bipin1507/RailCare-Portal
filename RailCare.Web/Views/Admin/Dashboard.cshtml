@@ -1,0 +1,345 @@
+@model RailCare.Web.ViewModels.AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Executive Admin Dashboard - RailCare";
+}
+
+<div class="container py-4">
+    <!-- Header -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3 mb-4 pb-3 border-bottom">
+        <div>
+            <div class="d-flex align-items-center gap-2 mb-1">
+                <span class="badge bg-danger px-3 py-1 fw-bold">Chief Operations Control</span>
+                <span class="text-muted small">Indian Railways Grievance Redressal Command</span>
+            </div>
+            <h2 class="fw-bold text-navy mb-0">System Overview &amp; Control Center</h2>
+        </div>
+        <div class="d-flex gap-2">
+            <button type="button" class="btn btn-warning fw-semibold shadow-sm" data-bs-toggle="modal" data-bs-target="#broadcastModal">
+                <i class="fas fa-bullhorn me-1"></i>Broadcast Passenger Alert
+            </button>
+            <a asp-action="Reports" class="btn rc-btn-accent shadow-sm">
+                <i class="fas fa-chart-line me-1"></i>Full Analytics Reports
+            </a>
+        </div>
+    </div>
+
+    <!-- 7 Main KPI Cards -->
+    <div class="row g-3 mb-4">
+        <div class="col-xl-3 col-sm-6">
+            <div class="rc-stat-card">
+                <div>
+                    <div class="rc-stat-val text-primary">@Model.TotalComplaints</div>
+                    <div class="rc-stat-label">Total Complaints</div>
+                </div>
+                <div class="rc-stat-icon blue"><i class="fas fa-ticket-alt"></i></div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-sm-6">
+            <div class="rc-stat-card">
+                <div>
+                    <div class="rc-stat-val text-warning">@Model.PendingComplaints</div>
+                    <div class="rc-stat-label">Pending Triage</div>
+                </div>
+                <div class="rc-stat-icon orange"><i class="fas fa-hourglass-half"></i></div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-sm-6">
+            <div class="rc-stat-card">
+                <div>
+                    <div class="rc-stat-val text-info">@Model.InProgressComplaints</div>
+                    <div class="rc-stat-label">In Progress</div>
+                </div>
+                <div class="rc-stat-icon blue"><i class="fas fa-screwdriver-wrench"></i></div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-sm-6">
+            <div class="rc-stat-card">
+                <div>
+                    <div class="rc-stat-val text-success">@Model.ResolvedComplaints</div>
+                    <div class="rc-stat-label">Resolved</div>
+                </div>
+                <div class="rc-stat-icon green"><i class="fas fa-check-double"></i></div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-sm-6">
+            <div class="rc-stat-card">
+                <div>
+                    <div class="rc-stat-val text-danger">@Model.HighAndEmergencyComplaints</div>
+                    <div class="rc-stat-label">High / Emergency</div>
+                </div>
+                <div class="rc-stat-icon red"><i class="fas fa-triangle-exclamation"></i></div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-sm-6">
+            <div class="rc-stat-card">
+                <div>
+                    <div class="rc-stat-val text-dark">@Model.AverageResolutionHours <span class="fs-6 fw-normal text-muted">hrs</span></div>
+                    <div class="rc-stat-label">Avg. Resolution Time</div>
+                </div>
+                <div class="rc-stat-icon blue"><i class="fas fa-stopwatch"></i></div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-sm-6">
+            <div class="rc-stat-card">
+                <div>
+                    <div class="rc-stat-val text-primary">@Model.TotalStaff</div>
+                    <div class="rc-stat-label">Railway Staff</div>
+                </div>
+                <div class="rc-stat-icon blue"><i class="fas fa-user-shield"></i></div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-sm-6">
+            <div class="rc-stat-card">
+                <div>
+                    <div class="rc-stat-val text-success">@Model.TotalPassengers</div>
+                    <div class="rc-stat-label">Active Passengers</div>
+                </div>
+                <div class="rc-stat-icon green"><i class="fas fa-users"></i></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart.js Section -->
+    <div class="row g-4 mb-4">
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
+                <h5 class="fw-bold text-navy mb-3"><i class="fas fa-chart-pie text-primary me-2"></i>Complaints by Category</h5>
+                <div style="position: relative; height: 280px;">
+                    <canvas id="categoryChart"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
+                <h5 class="fw-bold text-navy mb-3"><i class="fas fa-chart-donut text-success me-2"></i>Complaints by Status Distribution</h5>
+                <div style="position: relative; height: 280px;">
+                    <canvas id="statusChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Navigation Hub -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-3 col-sm-6">
+            <a asp-action="Complaints" class="card border-0 shadow-sm p-3 rounded-4 bg-white text-decoration-none text-dark h-100 d-flex flex-row align-items-center gap-3">
+                <div class="rounded-3 bg-primary bg-opacity-10 text-primary p-3 fs-4"><i class="fas fa-tasks"></i></div>
+                <div>
+                    <div class="fw-bold">Manage Complaints</div>
+                    <small class="text-muted">Triage &amp; Assign Staff</small>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <a asp-action="Staff" class="card border-0 shadow-sm p-3 rounded-4 bg-white text-decoration-none text-dark h-100 d-flex flex-row align-items-center gap-3">
+                <div class="rounded-3 bg-success bg-opacity-10 text-success p-3 fs-4"><i class="fas fa-id-badge"></i></div>
+                <div>
+                    <div class="fw-bold">Manage Railway Staff</div>
+                    <small class="text-muted">Roster &amp; Profiles</small>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <a asp-action="Passengers" class="card border-0 shadow-sm p-3 rounded-4 bg-white text-decoration-none text-dark h-100 d-flex flex-row align-items-center gap-3">
+                <div class="rounded-3 bg-info bg-opacity-10 text-info p-3 fs-4"><i class="fas fa-user-friends"></i></div>
+                <div>
+                    <div class="fw-bold">Manage Passengers</div>
+                    <small class="text-muted">Profiles &amp; Security</small>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <a asp-action="Categories" class="card border-0 shadow-sm p-3 rounded-4 bg-white text-decoration-none text-dark h-100 d-flex flex-row align-items-center gap-3">
+                <div class="rounded-3 bg-warning bg-opacity-10 text-warning p-3 fs-4"><i class="fas fa-tags"></i></div>
+                <div>
+                    <div class="fw-bold">Complaint Categories</div>
+                    <small class="text-muted">Classifications &amp; Icons</small>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- Recent Complaints Table -->
+    <div class="card border-0 shadow-sm rounded-4 bg-white overflow-hidden">
+        <div class="card-header bg-white border-0 py-3 px-4 d-flex justify-content-between align-items-center">
+            <div>
+                <h5 class="fw-bold text-navy mb-0">Recent Operational Complaints</h5>
+                <small class="text-muted">Live incoming tickets across all divisions</small>
+            </div>
+            <a asp-action="Complaints" class="btn btn-sm btn-outline-primary">View All Complaints</a>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table rc-table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Complaint ID</th>
+                        <th>Passenger</th>
+                        <th>Train &amp; Coach</th>
+                        <th>Category</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Assigned Staff</th>
+                        <th class="text-end">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.RecentComplaints)
+                    {
+                        var statusClass = item.Status switch
+                        {
+                            ComplaintStatus.Submitted => "badge-status-submitted",
+                            ComplaintStatus.UnderReview => "badge-status-underreview",
+                            ComplaintStatus.AssignedToStaff => "badge-status-assignedtostaff",
+                            ComplaintStatus.InProgress => "badge-status-inprogress",
+                            ComplaintStatus.Resolved => "badge-status-resolved",
+                            ComplaintStatus.Closed => "badge-status-closed",
+                            ComplaintStatus.Rejected => "badge-status-rejected",
+                            _ => "bg-secondary"
+                        };
+
+                        var priorityClass = item.Priority switch
+                        {
+                            ComplaintPriority.Low => "badge-priority-low",
+                            ComplaintPriority.Medium => "badge-priority-medium",
+                            ComplaintPriority.High => "badge-priority-high",
+                            ComplaintPriority.Emergency => "badge-priority-emergency",
+                            _ => "bg-secondary"
+                        };
+
+                        <tr>
+                            <td>
+                                <a asp-action="ComplaintDetail" asp-route-id="@item.Id" class="fw-bold text-navy text-decoration-none">
+                                    @item.ComplaintNumber
+                                </a>
+                            </td>
+                            <td>
+                                <div class="fw-semibold">@item.PassengerName</div>
+                            </td>
+                            <td>
+                                <div class="fw-semibold">@item.TrainNumber</div>
+                                <span class="badge bg-light text-dark border">Coach @item.CoachNumber</span>
+                            </td>
+                            <td>
+                                <span class="d-flex align-items-center gap-1">
+                                    <i class="fas @item.CategoryIcon text-primary small"></i>
+                                    <span>@item.CategoryName</span>
+                                </span>
+                            </td>
+                            <td><span class="badge @priorityClass">@item.Priority</span></td>
+                            <td><span class="badge @statusClass">@item.Status</span></td>
+                            <td>
+                                @if (item.AssignedStaffName != null)
+                                {
+                                    <span class="small fw-semibold text-dark"><i class="fas fa-user-check text-success me-1"></i>@item.AssignedStaffName</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-warning text-dark"><i class="fas fa-hourglass-start me-1"></i>Unassigned</span>
+                                }
+                            </td>
+                            <td class="text-end">
+                                <a asp-action="ComplaintDetail" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary px-3">
+                                    <i class="fas fa-sliders me-1"></i>Manage
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Broadcast Alert Modal -->
+<div class="modal fade" id="broadcastModal" tabindex="-1" aria-labelledby="broadcastModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content border-0 shadow rounded-4">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold text-navy" id="broadcastModalLabel"><i class="fas fa-bullhorn text-warning me-2"></i>Broadcast Passenger Notification</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form asp-action="BroadcastNotification" method="post">
+                <div class="modal-body">
+                    <p class="small text-muted mb-3">This announcement will be delivered directly to every registered passenger's notification panel in real-time.</p>
+                    <div class="mb-3">
+                        <label class="form-label">Alert Title</label>
+                        <input type="text" name="title" class="form-control" placeholder="e.g. Winter Weather Delay Advisory" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Announcement Message</label>
+                        <textarea name="message" class="form-control" rows="4" placeholder="Enter message text for all passengers..." required></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 pt-0">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-warning fw-bold px-4">
+                        <i class="fas fa-paper-plane me-1"></i>Send Broadcast
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Category Pie Chart
+            const catCtx = document.getElementById('categoryChart').getContext('2d');
+            const catLabels = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.CategoryStats.Select(s => s.Label)));
+            const catData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.CategoryStats.Select(s => s.Count)));
+
+            new Chart(catCtx, {
+                type: 'pie',
+                data: {
+                    labels: catLabels,
+                    datasets: [{
+                        data: catData,
+                        backgroundColor: [
+                            '#1e40af', '#3b82f6', '#0284c7', '#0d9488',
+                            '#16a34a', '#eab308', '#ea580c', '#dc2626'
+                        ],
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'right' }
+                    }
+                }
+            });
+
+            // Status Bar Chart
+            const statusCtx = document.getElementById('statusChart').getContext('2d');
+            const statusLabels = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.StatusStats.Select(s => s.Label)));
+            const statusData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.StatusStats.Select(s => s.Count)));
+
+            new Chart(statusCtx, {
+                type: 'bar',
+                data: {
+                    labels: statusLabels,
+                    datasets: [{
+                        label: 'Tickets',
+                        data: statusData,
+                        backgroundColor: '#3b82f6',
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: { beginAtZero: true, ticks: { precision: 0 } }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        });
+    </script>
+}

@@ -1,0 +1,221 @@
+@model RailCare.Web.ViewModels.ComplaintDetailViewModel
+@{
+    ViewData["Title"] = $"Admin Control - #{Model.Complaint.ComplaintNumber}";
+    var c = Model.Complaint;
+
+    var statusBadgeClass = c.Status switch
+    {
+        ComplaintStatus.Submitted => "badge-status-submitted",
+        ComplaintStatus.UnderReview => "badge-status-underreview",
+        ComplaintStatus.AssignedToStaff => "badge-status-assignedtostaff",
+        ComplaintStatus.InProgress => "badge-status-inprogress",
+        ComplaintStatus.Resolved => "badge-status-resolved",
+        ComplaintStatus.Closed => "badge-status-closed",
+        ComplaintStatus.Rejected => "badge-status-rejected",
+        _ => "bg-secondary"
+    };
+
+    var priorityBadgeClass = c.Priority switch
+    {
+        ComplaintPriority.Low => "badge-priority-low",
+        ComplaintPriority.Medium => "badge-priority-medium",
+        ComplaintPriority.High => "badge-priority-high",
+        ComplaintPriority.Emergency => "badge-priority-emergency",
+        _ => "bg-secondary"
+    };
+}
+
+<div class="container py-4">
+    <!-- Header -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3 mb-4 pb-3 border-bottom">
+        <div>
+            <div class="d-flex align-items-center gap-2 mb-1">
+                <a asp-action="Complaints" class="text-decoration-none small text-muted"><i class="fas fa-arrow-left me-1"></i>All Complaints</a>
+                <span class="text-muted">/</span>
+                <span class="small fw-semibold text-primary">@c.ComplaintNumber</span>
+            </div>
+            <h2 class="fw-bold text-navy mb-0">Control Room Ticket Action: @c.ComplaintNumber</h2>
+        </div>
+        <div class="d-flex gap-2">
+            <span class="badge @priorityBadgeClass fs-6 px-3 py-2 rounded-pill">@c.Priority Priority</span>
+            <span class="badge @statusBadgeClass fs-6 px-3 py-2 rounded-pill">@c.Status</span>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Main Column: Complaint & Passenger Specs -->
+        <div class="col-lg-7">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white mb-4">
+                <h5 class="fw-bold text-navy mb-3 pb-2 border-bottom"><i class="fas fa-train text-primary me-2"></i>Coach &amp; Passenger Data</h5>
+
+                <div class="row g-3 small mb-4">
+                    <div class="col-sm-6">
+                        <div class="p-3 rounded-3 bg-light border">
+                            <span class="text-muted d-block">Passenger:</span>
+                            <strong class="fs-6 text-dark">@c.Passenger.FullName</strong>
+                            <div class="text-muted small">@c.Passenger.Email | @(c.Passenger.PhoneNumber ?? "No phone")</div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="p-3 rounded-3 bg-primary bg-opacity-10 border border-primary border-opacity-25">
+                            <span class="text-primary d-block fw-bold">Coach Location:</span>
+                            <strong class="fs-5 text-primary">Coach @c.CoachNumber (Seat @c.SeatBerthNumber)</strong>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="p-3 rounded-3 bg-light border">
+                            <span class="text-muted d-block">Train:</span>
+                            <strong>@c.TrainNumber — @c.TrainName</strong>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="p-3 rounded-3 bg-light border">
+                            <span class="text-muted d-block">Journey Date:</span>
+                            <strong>@c.JourneyDate.ToString("dd MMM yyyy")</strong>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="p-2 px-3 rounded-3 bg-light border d-flex justify-content-between">
+                            <span class="text-muted">Route:</span>
+                            <span><strong>@c.BoardingStation</strong> &rarr; <strong>@c.DestinationStation</strong></span>
+                            @if (!string.IsNullOrWhiteSpace(c.PnrNumber))
+                            {
+                                <span>(PNR: <strong>@c.PnrNumber</strong>)</span>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <h6 class="fw-bold text-navy mb-2"><i class="fas @c.Category.IconClass text-primary me-2"></i>@c.Category.Name</h6>
+                    <div class="p-3 rounded-3 bg-light border text-secondary">
+                        @c.Description
+                    </div>
+                </div>
+
+                <!-- Attached Photos -->
+                @if (c.Images.Any())
+                {
+                    <div>
+                        <h6 class="fw-bold text-navy mb-2"><i class="fas fa-camera text-primary me-2"></i>Passenger Evidence (@c.Images.Count)</h6>
+                        <div class="rc-image-preview-container">
+                            @foreach (var img in c.Images)
+                            {
+                                <div class="rc-image-preview-item" style="width: 120px; height: 120px;">
+                                    <a href="@img.FilePath" target="_blank" title="Inspect Full Picture">
+                                        <img src="@img.FilePath" alt="Evidence" />
+                                    </a>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <!-- Audit History Timeline -->
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white mb-4">
+                <h5 class="fw-bold text-navy mb-3 pb-2 border-bottom"><i class="fas fa-history text-primary me-2"></i>Full Audit History</h5>
+                <div class="rc-timeline">
+                    @foreach (var h in c.StatusHistories)
+                    {
+                        var itemClass = h.NewStatus == ComplaintStatus.Resolved ? "resolved" : 
+                                       h.NewStatus == ComplaintStatus.Rejected ? "rejected" : "";
+
+                        <div class="rc-timeline-item @itemClass">
+                            <div class="rc-timeline-marker">
+                                <i class="fas fa-circle-dot"></i>
+                            </div>
+                            <div class="rc-timeline-content">
+                                <div class="d-flex justify-content-between align-items-start mb-1">
+                                    <span class="fw-bold text-dark small">@h.NewStatus</span>
+                                    <span class="rc-timeline-time">@h.ChangedAt.ToString("dd MMM, hh:mm tt")</span>
+                                </div>
+                                <div class="small text-muted mb-1">
+                                    <i class="fas fa-user-edit me-1"></i>@h.ChangedByName (@h.ChangedByRole)
+                                </div>
+                                <p class="text-secondary small mb-0">@(h.Remarks ?? "Status updated.")</p>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar: Admin Action Controls -->
+        <div class="col-lg-5">
+            <!-- 1. Assign to Staff Box -->
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white mb-4">
+                <h5 class="fw-bold text-navy mb-3 pb-2 border-bottom"><i class="fas fa-user-plus text-primary me-2"></i>Assign Railway Staff</h5>
+                <form asp-action="AssignComplaint" method="post">
+                    <input type="hidden" name="ComplaintId" value="@c.Id" />
+
+                    <div class="mb-3">
+                        <label class="form-label">Select Staff Member</label>
+                        <select name="StaffId" asp-items="Model.AvailableStaff" class="form-select" required>
+                            <option value="">-- Choose Railway Staff Member --</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Special Instructions for Escort Crew</label>
+                        <textarea name="Instructions" class="form-control" rows="2" placeholder="e.g. Inspect lavatory flush valve at next scheduled halt..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 fw-semibold">
+                        <i class="fas fa-paper-plane me-1"></i>Assign Staff &amp; Dispatch Ticket
+                    </button>
+                </form>
+            </div>
+
+            <!-- 2. Change Priority Box -->
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white mb-4">
+                <h5 class="fw-bold text-navy mb-3 pb-2 border-bottom"><i class="fas fa-arrow-trend-up text-warning me-2"></i>Adjust Severity Priority</h5>
+                <form asp-action="ChangePriority" method="post" class="d-flex gap-2">
+                    <input type="hidden" name="complaintId" value="@c.Id" />
+                    <select name="newPriority" class="form-select">
+                        <option value="1" selected="@(c.Priority == ComplaintPriority.Low)">Low</option>
+                        <option value="2" selected="@(c.Priority == ComplaintPriority.Medium)">Medium</option>
+                        <option value="3" selected="@(c.Priority == ComplaintPriority.High)">High</option>
+                        <option value="4" selected="@(c.Priority == ComplaintPriority.Emergency)">Emergency</option>
+                    </select>
+                    <button type="submit" class="btn btn-outline-warning text-dark fw-bold px-3">Update</button>
+                </form>
+            </div>
+
+            <!-- 3. Update Status Box -->
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
+                <h5 class="fw-bold text-navy mb-3 pb-2 border-bottom"><i class="fas fa-sliders text-danger me-2"></i>Direct Status Override</h5>
+                <form asp-action="UpdateStatus" method="post">
+                    <input type="hidden" name="ComplaintId" value="@c.Id" />
+
+                    <div class="mb-3">
+                        <label class="form-label">New Status</label>
+                        <select name="NewStatus" class="form-select">
+                            <option value="1" selected="@(c.Status == ComplaintStatus.Submitted)">Submitted</option>
+                            <option value="2" selected="@(c.Status == ComplaintStatus.UnderReview)">Under Review</option>
+                            <option value="3" selected="@(c.Status == ComplaintStatus.AssignedToStaff)">Assigned to Staff</option>
+                            <option value="4" selected="@(c.Status == ComplaintStatus.InProgress)">In Progress</option>
+                            <option value="5" selected="@(c.Status == ComplaintStatus.Resolved)">Resolved</option>
+                            <option value="6" selected="@(c.Status == ComplaintStatus.Closed)">Closed</option>
+                            <option value="7" selected="@(c.Status == ComplaintStatus.Rejected)">Rejected</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Administrative Remarks <span class="text-danger">*</span></label>
+                        <textarea name="Remarks" class="form-control" rows="3" placeholder="Enter reason for status override..." required></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Rejection Reason (If rejecting)</label>
+                        <input type="text" name="RejectionReason" class="form-control" placeholder="Optional reason" />
+                    </div>
+
+                    <button type="submit" class="btn btn-outline-danger w-100 fw-semibold">
+                        <i class="fas fa-check me-1"></i>Apply Status Change
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,110 @@
+@model RailCare.Web.ViewModels.RegisterViewModel
+@{
+    ViewData["Title"] = "Passenger Registration - RailCare";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8">
+            <div class="card border-0 shadow-sm rounded-4 p-4 p-sm-5 bg-white">
+                <div class="text-center mb-4">
+                    <div class="rc-logo-badge mx-auto mb-3" style="width: 48px; height: 48px;">
+                        <i class="fas fa-user-plus fa-lg"></i>
+                    </div>
+                    <h3 class="fw-bold text-navy">Passenger Account Sign Up</h3>
+                    <p class="text-muted small">Create your profile to submit on-board coach complaints and receive progress alerts</p>
+                </div>
+
+                <form asp-controller="Account" asp-action="Register" method="post">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger small py-2 mb-3"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="FullName" class="form-label"></label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-end-0"><i class="fas fa-user text-muted"></i></span>
+                            <input asp-for="FullName" class="form-control border-start-0" placeholder="e.g. Rahul Sharma" required />
+                        </div>
+                        <span asp-validation-for="FullName" class="text-danger small"></span>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-7">
+                            <label asp-for="Email" class="form-label"></label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0"><i class="fas fa-envelope text-muted"></i></span>
+                                <input asp-for="Email" type="email" class="form-control border-start-0" placeholder="name@domain.com" required />
+                            </div>
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-5">
+                            <label asp-for="PhoneNumber" class="form-label"></label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0"><i class="fas fa-phone text-muted"></i></span>
+                                <input asp-for="PhoneNumber" class="form-control border-start-0" placeholder="10-digit mobile" maxlength="10" required />
+                            </div>
+                            <span asp-validation-for="PhoneNumber" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Gender" class="form-label"></label>
+                        <select asp-for="Gender" class="form-select">
+                            <option value="">-- Select Gender (Optional) --</option>
+                            <option value="1">Male</option>
+                            <option value="2">Female</option>
+                            <option value="3">Other</option>
+                            <option value="4">Prefer not to say</option>
+                        </select>
+                        <span asp-validation-for="Gender" class="text-danger small"></span>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="Password" class="form-label"></label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0"><i class="fas fa-lock text-muted"></i></span>
+                                <input asp-for="Password" id="regPassword" type="password" class="form-control border-start-0 border-end-0" placeholder="Min. 6 chars" required autocomplete="new-password" />
+                                <button type="button" class="btn btn-outline-secondary rc-password-toggle border-start-0" data-target="regPassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <span asp-validation-for="Password" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="ConfirmPassword" class="form-label"></label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0"><i class="fas fa-shield-alt text-muted"></i></span>
+                                <input asp-for="ConfirmPassword" id="regConfirmPassword" type="password" class="form-control border-start-0 border-end-0" placeholder="Re-type password" required autocomplete="new-password" />
+                                <button type="button" class="btn btn-outline-secondary rc-password-toggle border-start-0" data-target="regConfirmPassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-4 form-check">
+                        <input asp-for="AcceptTerms" class="form-check-input" id="termsCheck" required />
+                        <label class="form-check-label small" for="termsCheck">
+                            I accept the <a href="#" class="text-primary text-decoration-none" onclick="alert('Passenger Terms: All grievances submitted must reflect genuine coach conditions. Fake or abusive tickets may lead to account deactivation.'); return false;">RailCare Passenger Terms</a> &amp; Privacy Policy.
+                        </label>
+                        <span asp-validation-for="AcceptTerms" class="text-danger small d-block"></span>
+                    </div>
+
+                    <button type="submit" class="btn rc-btn-accent w-100 py-2 fw-semibold mb-3">
+                        <i class="fas fa-user-check me-2"></i>Complete Registration
+                    </button>
+
+                    <div class="text-center small text-muted">
+                        Already have an account? 
+                        <a asp-controller="Account" asp-action="Login" class="text-primary fw-bold text-decoration-none">Sign In</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

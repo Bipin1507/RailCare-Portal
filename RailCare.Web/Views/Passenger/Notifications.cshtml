@@ -1,0 +1,97 @@
+@model List<RailCare.Web.Models.Entities.Notification>
+@{
+    ViewData["Title"] = "My In-App Notifications";
+}
+
+<div class="container py-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3 mb-4 pb-3 border-bottom">
+        <div>
+            <h2 class="fw-bold text-navy mb-1"><i class="fas fa-bell text-warning me-2"></i>Passenger Notifications</h2>
+            <p class="text-muted small mb-0">Real-time alerts regarding your submitted grievances, staff assignments, and resolutions</p>
+        </div>
+        <div class="d-flex gap-2">
+            @if (Model.Any(n => !n.IsRead))
+            {
+                <form asp-action="MarkAllNotificationsRead" method="post">
+                    <button type="submit" class="btn btn-outline-primary btn-sm">
+                        <i class="fas fa-check-double me-1"></i>Mark All as Read
+                    </button>
+                </form>
+            }
+            <a asp-action="Dashboard" class="btn btn-light border btn-sm">
+                <i class="fas fa-arrow-left me-1"></i>Dashboard
+            </a>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+            <div class="card border-0 shadow-sm rounded-4 bg-white overflow-hidden">
+                @if (Model.Any())
+                {
+                    <div class="list-group list-group-flush">
+                        @foreach (var n in Model)
+                        {
+                            var icon = n.NotificationType switch
+                            {
+                                "Registration" => "fa-file-circle-check text-primary",
+                                "Assignment" => "fa-user-check text-info",
+                                "StatusUpdate" => "fa-wrench text-warning",
+                                "Resolution" => "fa-circle-check text-success",
+                                "Feedback" => "fa-star text-warning",
+                                "Broadcast" => "fa-bullhorn text-danger",
+                                _ => "fa-info-circle text-secondary"
+                            };
+
+                            <div class="list-group-item p-4 d-flex justify-content-between align-items-start gap-3 @(!n.IsRead ? "bg-light bg-opacity-50" : "")">
+                                <div class="d-flex gap-3 align-items-start">
+                                    <div class="rounded-circle bg-white shadow-sm border p-3 d-flex align-items-center justify-content-center" style="width: 46px; height: 46px; font-size: 1.25rem;">
+                                        <i class="fas @icon"></i>
+                                    </div>
+                                    <div>
+                                        <div class="d-flex align-items-center gap-2 mb-1">
+                                            <h6 class="fw-bold text-navy mb-0">@n.Title</h6>
+                                            @if (!n.IsRead)
+                                            {
+                                                <span class="badge bg-primary" style="font-size: 0.65rem;">NEW</span>
+                                            }
+                                        </div>
+                                        <p class="text-secondary small mb-2">@n.Message</p>
+                                        <div class="small text-muted">
+                                            <i class="far fa-clock me-1"></i>@n.CreatedAt.ToString("dd MMM yyyy, hh:mm tt")
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex gap-2 align-items-center">
+                                    @if (n.ComplaintId.HasValue)
+                                    {
+                                        <a asp-action="Details" asp-route-id="@n.ComplaintId.Value" class="btn btn-sm btn-outline-primary" title="View Complaint">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+                                    }
+                                    @if (!n.IsRead)
+                                    {
+                                        <form asp-action="MarkNotificationRead" asp-route-id="@n.Id" method="post">
+                                            <button type="submit" class="btn btn-sm btn-light border text-muted" title="Mark Read">
+                                                <i class="fas fa-check"></i>
+                                            </button>
+                                        </form>
+                                    }
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center py-5 text-muted">
+                        <i class="fas fa-bell-slash fa-3x mb-3 text-secondary opacity-25"></i>
+                        <h6 class="fw-bold">No notifications yet</h6>
+                        <p class="small mb-0">You will receive notifications when you lodge a grievance or when escort staff begins resolution.</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

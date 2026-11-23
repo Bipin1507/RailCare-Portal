@@ -1,0 +1,314 @@
+﻿@{
+    ViewData["Title"] = "Home - Smart Train Coach Cleanliness & Maintenance";
+    var categories = ViewBag.Categories as List<ComplaintCategory> ?? new List<ComplaintCategory>();
+}
+
+<!-- Hero Section -->
+<section class="rc-hero-section">
+    <div class="container position-relative">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7">
+                <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill bg-primary bg-opacity-25 border border-primary border-opacity-50 text-light mb-3">
+                    <i class="fas fa-certificate text-warning"></i>
+                    <span class="small fw-semibold">Smart Railway Grievance Assistance Portal</span>
+                </div>
+                <h1 class="rc-hero-title">Your Journey Deserves a Clean and Safe Coach.</h1>
+                <p class="rc-hero-subtitle">
+                    Report coach cleanliness and maintenance issues during your train journey in seconds. Our railway support and on-board housekeeping teams are committed to making your travel hygienic, comfortable, and safe.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a asp-controller="Passenger" asp-action="SubmitComplaint" class="btn rc-btn-accent btn-lg px-4 py-3">
+                        <i class="fas fa-paper-plane me-2"></i>Register a Complaint
+                    </a>
+                    <a asp-controller="Home" asp-action="Track" class="btn btn-outline-light btn-lg px-4 py-3">
+                        <i class="fas fa-search me-2"></i>Track Your Complaint
+                    </a>
+                </div>
+
+                <div class="row mt-5 pt-3 border-top border-secondary border-opacity-25 g-3">
+                    <div class="col-4">
+                        <div class="fw-bold fs-3 text-white">@ViewBag.TotalComplaints+</div>
+                        <div class="small text-secondary">Logged Grievances</div>
+                    </div>
+                    <div class="col-4">
+                        <div class="fw-bold fs-3 text-success">@ViewBag.ResolvedComplaints</div>
+                        <div class="small text-secondary">Resolved Issues</div>
+                    </div>
+                    <div class="col-4">
+                        <div class="fw-bold fs-3 text-warning">100%</div>
+                        <div class="small text-secondary">Digital Tracking</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5 text-center">
+                <div class="p-4 rounded-4 bg-white bg-opacity-10 backdrop-blur border border-white border-opacity-20 shadow-lg text-start">
+                    <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom border-light border-opacity-20">
+                        <span class="fw-bold text-white"><i class="fas fa-ticket-alt text-warning me-2"></i>Quick Grievance Tracker</span>
+                        <span class="badge bg-success">Live Status</span>
+                    </div>
+                    <p class="small text-light text-opacity-75 mb-3">
+                        Already lodged a complaint? Enter your Complaint Reference ID below for immediate real-time progress inspection.
+                    </p>
+                    <form asp-controller="Home" asp-action="TrackSubmit" method="post">
+                        <div class="input-group mb-3">
+                            <span class="input-group-text bg-white border-0"><i class="fas fa-hashtag text-primary"></i></span>
+                            <input type="text" name="complaintNumber" class="form-control border-0 py-2" placeholder="e.g., RC-202611-00101" required />
+                            <button class="btn btn-warning fw-bold px-3" type="submit">Track</button>
+                        </div>
+                    </form>
+                    <div class="small text-light text-opacity-50">
+                        <i class="fas fa-info-circle me-1"></i> Sample IDs to test: <code>RC-202611-00101</code>, <code>RC-202611-00102</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Quick Complaint Categories Section -->
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="text-center max-w-700 mx-auto mb-5">
+            <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill fw-semibold mb-2">Instant Categorization</span>
+            <h2 class="fw-bold text-navy">What Issue Are You Experiencing?</h2>
+            <p class="text-muted">Click any category below to immediately lodge a maintenance or cleanliness ticket for your coach berth.</p>
+        </div>
+
+        <div class="row g-4">
+            @foreach (var cat in categories)
+            {
+                <div class="col-xl-3 col-lg-4 col-md-6">
+                    <a asp-controller="Passenger" asp-action="SubmitComplaint" asp-route-categoryId="@cat.Id" class="rc-category-card">
+                        <div class="rc-category-icon">
+                            <i class="fas @cat.IconClass"></i>
+                        </div>
+                        <h3 class="rc-category-title">@cat.Name</h3>
+                        <p class="rc-category-desc">@(cat.Description ?? "Report coach issue under this department.")</p>
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="py-5" style="background-color: #f1f5f9;">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="badge bg-secondary bg-opacity-10 text-secondary px-3 py-2 rounded-pill fw-semibold mb-2">Streamlined Workflow</span>
+            <h2 class="fw-bold text-navy">How RailCare Works in 4 Simple Steps</h2>
+            <p class="text-muted">From registration to coach inspection and verified closure.</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6">
+                <div class="card h-100 border-0 shadow-sm p-4 text-center rounded-4">
+                    <div class="rounded-circle bg-primary text-white mx-auto d-flex align-items-center justify-content-center mb-3" style="width: 52px; height: 52px; font-weight: 700; font-size: 1.25rem;">
+                        1
+                    </div>
+                    <h5 class="fw-bold mb-2">Lodge Grievance</h5>
+                    <p class="text-muted small mb-0">Enter your train, coach, berth number, problem description, and attach photos if needed.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="card h-100 border-0 shadow-sm p-4 text-center rounded-4">
+                    <div class="rounded-circle bg-primary text-white mx-auto d-flex align-items-center justify-content-center mb-3" style="width: 52px; height: 52px; font-weight: 700; font-size: 1.25rem;">
+                        2
+                    </div>
+                    <h5 class="fw-bold mb-2">Automated Routing</h5>
+                    <p class="text-muted small mb-0">System issues a unique ID and routes the ticket to the on-duty train maintenance supervisor.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="card h-100 border-0 shadow-sm p-4 text-center rounded-4">
+                    <div class="rounded-circle bg-primary text-white mx-auto d-flex align-items-center justify-content-center mb-3" style="width: 52px; height: 52px; font-weight: 700; font-size: 1.25rem;">
+                        3
+                    </div>
+                    <h5 class="fw-bold mb-2">Coach Inspection</h5>
+                    <p class="text-muted small mb-0">Escort staff attends your seat, rectifies the issue, and logs work progress notes.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="card h-100 border-0 shadow-sm p-4 text-center rounded-4">
+                    <div class="rounded-circle bg-success text-white mx-auto d-flex align-items-center justify-content-center mb-3" style="width: 52px; height: 52px; font-weight: 700; font-size: 1.25rem;">
+                        4
+                    </div>
+                    <h5 class="fw-bold mb-2">Rate &amp; Close</h5>
+                    <p class="text-muted small mb-0">Receive instant notification upon resolution and submit your 5-star passenger rating.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Live Complaint Statistics -->
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-6">
+                <span class="badge bg-success bg-opacity-10 text-success px-3 py-2 rounded-pill fw-semibold mb-2">Operational Transparency</span>
+                <h2 class="fw-bold text-navy mb-3">Live Portal Redressal Statistics</h2>
+                <p class="text-muted mb-4">
+                    Every complaint lodged on RailCare is directly tracked and recorded in our central database. Our operational dashboard monitors response times, staff turnaround, and passenger satisfaction in real-time.
+                </p>
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <div class="rc-stat-card">
+                            <div>
+                                <div class="rc-stat-val text-primary">@ViewBag.TotalComplaints</div>
+                                <div class="rc-stat-label">Total Logged</div>
+                            </div>
+                            <div class="rc-stat-icon blue"><i class="fas fa-clipboard-list"></i></div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="rc-stat-card">
+                            <div>
+                                <div class="rc-stat-val text-warning">@ViewBag.InProgressComplaints</div>
+                                <div class="rc-stat-label">In Progress</div>
+                            </div>
+                            <div class="rc-stat-icon orange"><i class="fas fa-spinner fa-spin"></i></div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="rc-stat-card">
+                            <div>
+                                <div class="rc-stat-val text-success">@ViewBag.ResolvedComplaints</div>
+                                <div class="rc-stat-label">Resolved</div>
+                            </div>
+                            <div class="rc-stat-icon green"><i class="fas fa-check-circle"></i></div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="rc-stat-card">
+                            <div>
+                                <div class="rc-stat-val text-info">@ViewBag.TotalStaff</div>
+                                <div class="rc-stat-label">Staff On Duty</div>
+                            </div>
+                            <div class="rc-stat-icon blue"><i class="fas fa-user-shield"></i></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="p-4 rounded-4 bg-light border shadow-sm">
+                    <h5 class="fw-bold mb-3"><i class="fas fa-medal text-warning me-2"></i>Why RailCare Delivers Better Journeys</h5>
+                    <div class="d-flex gap-3 mb-3">
+                        <div class="text-primary fs-4"><i class="fas fa-bolt"></i></div>
+                        <div>
+                            <h6 class="fw-bold mb-1">Instant On-Board Dispatch</h6>
+                            <p class="small text-muted mb-0">Complaints are dispatched to staff assigned to your specific running train and coach.</p>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-3 mb-3">
+                        <div class="text-success fs-4"><i class="fas fa-camera"></i></div>
+                        <div>
+                            <h6 class="fw-bold mb-1">Visual Evidence Submission</h6>
+                            <p class="small text-muted mb-0">Passengers can upload photos of unclean toilets or broken fixtures for prompt action.</p>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-3 mb-3">
+                        <div class="text-warning fs-4"><i class="fas fa-clock-rotate-left"></i></div>
+                        <div>
+                            <h6 class="fw-bold mb-1">Audit Trail &amp; Accountability</h6>
+                            <p class="small text-muted mb-0">Every timestamp, assignment, and status alteration is permanently recorded for transparency.</p>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-3">
+                        <div class="text-danger fs-4"><i class="fas fa-heart"></i></div>
+                        <div>
+                            <h6 class="fw-bold mb-1">Feedback-Driven Quality</h6>
+                            <p class="small text-muted mb-0">Passengers grade staff resolution with 1–5 stars to motivate consistent cleanliness standards.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Frequently Asked Questions -->
+<section class="py-5" style="background-color: #f8fafc;">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill fw-semibold mb-2">Help &amp; Clarifications</span>
+            <h2 class="fw-bold text-navy">Frequently Asked Questions</h2>
+            <p class="text-muted">Answers to common queries regarding coach complaint registration.</p>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="accordion shadow-sm rounded-3" id="faqAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingOne">
+                            <button class="accordion-button fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                Do I need to be registered to track a complaint?
+                            </button>
+                        </h2>
+                        <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body text-muted">
+                                No. You can track any complaint instantly using the <strong>Track Complaint</strong> page by entering the unique Complaint ID (e.g., <code>RC-202611-00101</code>) generated upon submission.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingTwo">
+                            <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                What details are required to submit a complaint?
+                            </button>
+                        </h2>
+                        <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body text-muted">
+                                You need to provide your Train Number, Train Name, Journey Date, Boarding &amp; Destination Stations, Coach Number (e.g., S1, B3, A1), Seat/Berth Number, and a clear description of the issue. You can optionally upload up to 3 photographs.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingThree">
+                            <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                Who attends to on-board cleanliness and electrical complaints?
+                            </button>
+                        </h2>
+                        <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body text-muted">
+                                Once registered, the complaint is assigned by the railway control room to the On-Board Housekeeping Staff (OBHS) or train escort electrical technician on duty for that specific train rake.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingFour">
+                            <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                                Can I submit feedback once the issue is rectified?
+                            </button>
+                        </h2>
+                        <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body text-muted">
+                                Yes! Once a ticket is marked as Resolved, a feedback rating form (1 to 5 stars) unlocks on your passenger complaint details page, allowing you to rate staff efficiency.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call To Action -->
+<section class="py-5" style="background: linear-gradient(135deg, #0c2340 0%, #1e40af 100%);">
+    <div class="container text-center text-white py-4">
+        <h2 class="fw-bold mb-3">Facing an Unclean or Faulty Train Coach Right Now?</h2>
+        <p class="lead opacity-75 mb-4 max-w-700 mx-auto">
+            Do not suffer in discomfort. Register your issue with RailCare and let our dedicated team resolve it at the nearest station or en route.
+        </p>
+        <div class="d-flex justify-content-center gap-3">
+            <a asp-controller="Passenger" asp-action="SubmitComplaint" class="btn btn-warning btn-lg fw-bold px-4 py-3">
+                <i class="fas fa-plus-circle me-2"></i>Submit Issue Now
+            </a>
+            <a asp-controller="Home" asp-action="Contact" class="btn btn-outline-light btn-lg px-4 py-3">
+                <i class="fas fa-headset me-2"></i>Contact Support
+            </a>
+        </div>
+    </div>
+</section>

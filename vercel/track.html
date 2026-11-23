@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Track Complaint - RailCare Live Status</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/railcare.css" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg rc-navbar sticky-top">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    <div class="rc-logo-badge"><i class="fas fa-train-subway"></i></div>
+                    <div><div class="lh-1">RailCare</div><small class="d-block text-light opacity-75" style="font-size: 0.65rem;">Your Comfort, Our Responsibility</small></div>
+                </a>
+                <div class="ms-auto d-flex gap-2">
+                    <a href="index.html" class="btn btn-outline-light btn-sm"><i class="fas fa-home me-1"></i>Home</a>
+                    <a href="login.html" class="btn rc-btn-accent btn-sm"><i class="fas fa-sign-in-alt me-1"></i>Login</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container py-5">
+        <div class="text-center max-w-700 mx-auto mb-4">
+            <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill fw-semibold mb-2">Live Status Tracking</span>
+            <h2 class="fw-bold text-navy">Track Your Coach Grievance</h2>
+            <p class="text-muted">Enter your unique RailCare Complaint ID to view the complete audit trail and on-board staff status.</p>
+        </div>
+
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-7">
+                <div class="card border-0 shadow-sm p-3 rounded-4 bg-white">
+                    <div class="d-flex gap-2">
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-0"><i class="fas fa-ticket text-primary"></i></span>
+                            <input type="text" id="trackInput" value="RC-202611-00101" class="form-control form-control-lg border-0 bg-light" placeholder="e.g. RC-202611-00101" />
+                        </div>
+                        <button type="button" id="trackBtn" class="btn rc-btn-accent px-4 py-2 fw-semibold"><i class="fas fa-search me-1"></i>Track</button>
+                    </div>
+                </div>
+                <div class="d-flex justify-content-between px-3 mt-2 text-muted small">
+                    <span><i class="fas fa-lightbulb text-warning me-1"></i> Quick Test IDs:</span>
+                    <div>
+                        <button class="btn btn-sm btn-light border py-0 px-2 fill-id" data-id="RC-202611-00101">RC-202611-00101 (In Progress)</button>
+                        <button class="btn btn-sm btn-light border py-0 px-2 fill-id" data-id="RC-202611-00102">RC-202611-00102 (Resolved)</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Result Box -->
+        <div class="row g-4" id="resultContainer">
+            <div class="col-lg-5">
+                <div class="card border-0 shadow-sm rounded-4 h-100 p-4 bg-white">
+                    <div class="d-flex justify-content-between align-items-start mb-3 pb-3 border-bottom">
+                        <div>
+                            <span class="badge badge-priority-high mb-1" id="resPriority">High Priority</span>
+                            <h4 class="fw-bold text-navy mb-0" id="resId">RC-202611-00101</h4>
+                        </div>
+                        <span class="badge badge-status-inprogress fs-6 px-3 py-2 rounded-pill" id="resStatus">InProgress</span>
+                    </div>
+
+                    <div class="mb-4">
+                        <h6 class="text-muted text-uppercase small fw-bold mb-2">Category</h6>
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="rounded-circle bg-light d-flex align-items-center justify-content-center text-primary" style="width: 36px; height: 36px;">
+                                <i class="fas fa-snowflake" id="resCatIcon"></i>
+                            </div>
+                            <span class="fw-bold fs-6" id="resCat">AC Not Working</span>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <h6 class="text-muted text-uppercase small fw-bold mb-2">Train &amp; Seat Details</h6>
+                        <div class="p-3 rounded-3 bg-light border small">
+                            <div class="row g-2">
+                                <div class="col-6"><span class="text-muted">Train:</span> <strong class="d-block" id="resTrain">12951 - Mumbai Rajdhani</strong></div>
+                                <div class="col-6"><span class="text-muted">Coach / Berth:</span> <strong class="d-block text-primary fs-6" id="resCoach">Coach B4 / Seat 28</strong></div>
+                                <div class="col-6"><span class="text-muted">Route:</span> <strong class="d-block" id="resRoute">Mumbai Central &rarr; New Delhi</strong></div>
+                                <div class="col-6"><span class="text-muted">Date:</span> <strong class="d-block">Today</strong></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <h6 class="text-muted text-uppercase small fw-bold mb-2">Issue Description</h6>
+                        <p class="text-secondary small bg-light p-3 rounded-3 mb-0" id="resDesc">AC cooling vent ceased blowing cold air since Vadodara junction. Coach temperature is uncomfortably high.</p>
+                    </div>
+
+                    <div class="mb-3">
+                        <h6 class="text-muted text-uppercase small fw-bold mb-2">Assigned Escort Staff</h6>
+                        <div class="d-flex align-items-center gap-3 p-3 rounded-3 bg-success bg-opacity-10 border border-success border-opacity-25">
+                            <div class="rounded-circle bg-success text-white d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                <i class="fas fa-user-check"></i>
+                            </div>
+                            <div>
+                                <div class="fw-bold text-dark" id="resStaff">Priya Verma</div>
+                                <div class="small text-muted" id="resStaffRole">Senior Coach Electrical Technician (Western Railway)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timeline -->
+            <div class="col-lg-7">
+                <div class="card border-0 shadow-sm rounded-4 h-100 p-4 bg-white">
+                    <h5 class="fw-bold text-navy mb-3 pb-3 border-bottom"><i class="fas fa-timeline text-primary me-2"></i>Status Progression Timeline</h5>
+                    <div class="rc-timeline" id="timelineList">
+                        <div class="rc-timeline-item">
+                            <div class="rc-timeline-marker"><i class="fas fa-circle-dot"></i></div>
+                            <div class="rc-timeline-content">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span class="fw-bold">Submitted</span>
+                                    <span class="rc-timeline-time">10:00 AM</span>
+                                </div>
+                                <div class="small text-primary fw-semibold mb-1">Rohit Kumar (Passenger)</div>
+                                <p class="text-secondary small mb-0">Complaint registered via RailCare portal.</p>
+                            </div>
+                        </div>
+                        <div class="rc-timeline-item">
+                            <div class="rc-timeline-marker"><i class="fas fa-circle-dot"></i></div>
+                            <div class="rc-timeline-content">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span class="fw-bold">Assigned to Staff</span>
+                                    <span class="rc-timeline-time">10:30 AM</span>
+                                </div>
+                                <div class="small text-primary fw-semibold mb-1">Chief Operations Admin</div>
+                                <p class="text-secondary small mb-0">Assigned to Senior Technician Priya Verma.</p>
+                            </div>
+                        </div>
+                        <div class="rc-timeline-item">
+                            <div class="rc-timeline-marker"><i class="fas fa-wrench"></i></div>
+                            <div class="rc-timeline-content">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span class="fw-bold">In Progress</span>
+                                    <span class="rc-timeline-time">11:15 AM</span>
+                                </div>
+                                <div class="small text-primary fw-semibold mb-1">Priya Verma (Staff)</div>
+                                <p class="text-secondary small mb-0">Inspection started at Kota Jn. Checking thermostat and blower breaker.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.querySelectorAll('.fill-id').forEach(b => {
+            b.addEventListener('click', function() {
+                document.getElementById('trackInput').value = this.getAttribute('data-id');
+                updateData(this.getAttribute('data-id'));
+            });
+        });
+
+        document.getElementById('trackBtn').addEventListener('click', function() {
+            updateData(document.getElementById('trackInput').value);
+        });
+
+        function updateData(id) {
+            if (id.includes('102')) {
+                document.getElementById('resId').innerText = 'RC-202611-00102';
+                document.getElementById('resPriority').innerText = 'Emergency Priority';
+                document.getElementById('resPriority').className = 'badge badge-priority-emergency mb-1';
+                document.getElementById('resStatus').innerText = 'Resolved';
+                document.getElementById('resStatus').className = 'badge badge-status-resolved fs-6 px-3 py-2 rounded-pill';
+                document.getElementById('resCat').innerText = 'Toilet Cleaning';
+                document.getElementById('resCatIcon').className = 'fas fa-toilet';
+                document.getElementById('resTrain').innerText = '22436 - Vande Bharat Express';
+                document.getElementById('resCoach').innerText = 'Coach C3 / Seat 45';
+                document.getElementById('resRoute').innerText = 'New Delhi &rarr; Varanasi';
+                document.getElementById('resDesc').innerText = 'Lavatory near vestibule door 2 clogged with standing water. Deep sanitation completed.';
+                document.getElementById('resStaff').innerText = 'Rajesh Sharma';
+                document.getElementById('resStaffRole').innerText = 'Senior Housekeeping Supervisor (Northern Railway)';
+            } else {
+                document.getElementById('resId').innerText = 'RC-202611-00101';
+                document.getElementById('resPriority').innerText = 'High Priority';
+                document.getElementById('resPriority').className = 'badge badge-priority-high mb-1';
+                document.getElementById('resStatus').innerText = 'InProgress';
+                document.getElementById('resStatus').className = 'badge badge-status-inprogress fs-6 px-3 py-2 rounded-pill';
+                document.getElementById('resCat').innerText = 'AC Not Working';
+                document.getElementById('resCatIcon').className = 'fas fa-snowflake';
+                document.getElementById('resTrain').innerText = '12951 - Mumbai Rajdhani';
+                document.getElementById('resCoach').innerText = 'Coach B4 / Seat 28';
+                document.getElementById('resRoute').innerText = 'Mumbai Central &rarr; New Delhi';
+                document.getElementById('resDesc').innerText = 'AC cooling vent ceased blowing cold air since Vadodara junction. Coach temperature is uncomfortably high.';
+                document.getElementById('resStaff').innerText = 'Priya Verma';
+                document.getElementById('resStaffRole').innerText = 'Senior Coach Electrical Technician (Western Railway)';
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RailCare - Smart Train Coach Cleanliness & Maintenance Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/railcare.css" />
+</head>
+<body>
+    <!-- Topbar -->
+    <div class="rc-topbar">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center gap-3">
+                <span><i class="fas fa-train me-1 text-primary"></i> Indian Railways Passenger Grievance Redressal Initiative</span>
+                <span class="d-none d-md-inline text-secondary">|</span>
+                <span class="d-none d-md-inline"><i class="fas fa-shield-halved me-1 text-success"></i> 24x7 Coach Cleanliness & Maintenance Assist</span>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+                <a href="track.html" class="text-light text-decoration-none small"><i class="fas fa-search me-1"></i>Quick Track</a>
+                <span class="text-secondary">|</span>
+                <a href="contact.html" class="text-light text-decoration-none small"><i class="fas fa-headset me-1"></i>Help Desk</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <nav class="navbar navbar-expand-lg rc-navbar sticky-top">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    <div class="rc-logo-badge">
+                        <i class="fas fa-train-subway fa-lg"></i>
+                    </div>
+                    <div>
+                        <div class="lh-1">RailCare</div>
+                        <small class="d-block text-light opacity-75" style="font-size: 0.65rem; font-weight: 400;">Your Comfort, Our Responsibility</small>
+                    </div>
+                </a>
+
+                <button class="navbar-toggler text-white border-0" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <div class="collapse navbar-collapse" id="nav">
+                    <ul class="navbar-nav me-auto ms-lg-3">
+                        <li class="nav-item"><a class="nav-link active" href="index.html"><i class="fas fa-home me-1"></i>Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="track.html"><i class="fas fa-satellite-dish me-1"></i>Track Complaint</a></li>
+                        <li class="nav-item"><a class="nav-link" href="about.html"><i class="fas fa-info-circle me-1"></i>About Us</a></li>
+                        <li class="nav-item"><a class="nav-link" href="contact.html"><i class="fas fa-envelope me-1"></i>Contact</a></li>
+                    </ul>
+                    <ul class="navbar-nav ms-auto align-items-center">
+                        <li class="nav-item me-1"><a class="nav-link text-white fw-medium" href="login.html"><i class="fas fa-sign-in-alt me-1"></i>Login</a></li>
+                        <li class="nav-item"><a class="btn rc-btn-accent btn-sm" href="register.html"><i class="fas fa-user-plus me-1"></i>Register</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="rc-hero-section">
+        <div class="container position-relative">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-7">
+                    <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill bg-primary bg-opacity-25 border border-primary border-opacity-50 text-light mb-3">
+                        <i class="fas fa-certificate text-warning"></i>
+                        <span class="small fw-semibold">Smart Railway Grievance Assistance Portal</span>
+                    </div>
+                    <h1 class="rc-hero-title">Your Journey Deserves a Clean and Safe Coach.</h1>
+                    <p class="rc-hero-subtitle">
+                        Report coach cleanliness and maintenance issues during your train journey in seconds. Our railway support and on-board housekeeping teams are committed to making your travel hygienic, comfortable, and safe.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="submit-complaint.html" class="btn rc-btn-accent btn-lg px-4 py-3">
+                            <i class="fas fa-paper-plane me-2"></i>Register a Complaint
+                        </a>
+                        <a href="track.html" class="btn btn-outline-light btn-lg px-4 py-3">
+                            <i class="fas fa-search me-2"></i>Track Your Complaint
+                        </a>
+                    </div>
+
+                    <div class="row mt-5 pt-3 border-top border-secondary border-opacity-25 g-3">
+                        <div class="col-4">
+                            <div class="fw-bold fs-3 text-white">1,420+</div>
+                            <div class="small text-secondary">Logged Grievances</div>
+                        </div>
+                        <div class="col-4">
+                            <div class="fw-bold fs-3 text-success">1,385</div>
+                            <div class="small text-secondary">Resolved Issues</div>
+                        </div>
+                        <div class="col-4">
+                            <div class="fw-bold fs-3 text-warning">100%</div>
+                            <div class="small text-secondary">Digital Tracking</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="p-4 rounded-4 bg-white bg-opacity-10 border border-white border-opacity-20 shadow-lg text-start">
+                        <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom border-light border-opacity-20">
+                            <span class="fw-bold text-white"><i class="fas fa-ticket-alt text-warning me-2"></i>Quick Grievance Tracker</span>
+                            <span class="badge bg-success">Live Status</span>
+                        </div>
+                        <p class="small text-light text-opacity-75 mb-3">
+                            Already lodged a complaint? Enter your Complaint ID below for immediate real-time progress inspection.
+                        </p>
+                        <form action="track.html" method="get">
+                            <div class="input-group mb-3">
+                                <span class="input-group-text bg-white border-0"><i class="fas fa-hashtag text-primary"></i></span>
+                                <input type="text" name="id" value="RC-202611-00101" class="form-control border-0 py-2" placeholder="e.g., RC-202611-00101" required />
+                                <button class="btn btn-warning fw-bold px-3" type="submit">Track</button>
+                            </div>
+                        </form>
+                        <div class="small text-light text-opacity-50">
+                            <i class="fas fa-info-circle me-1"></i> Try sample IDs: <code>RC-202611-00101</code>, <code>RC-202611-00102</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Complaint Cards -->
+    <section class="py-5 bg-white">
+        <div class="container">
+            <div class="text-center max-w-700 mx-auto mb-5">
+                <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill fw-semibold mb-2">Instant Categorization</span>
+                <h2 class="fw-bold text-navy">What Issue Are You Experiencing?</h2>
+                <p class="text-muted">Click any category below to immediately lodge a maintenance or cleanliness ticket for your coach berth.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-xl-3 col-lg-4 col-md-6">
+                    <a href="submit-complaint.html?cat=Toilet%20Cleaning" class="rc-category-card">
+                        <div class="rc-category-icon"><i class="fas fa-toilet"></i></div>
+                        <h3 class="rc-category-title">Toilet Cleaning</h3>
+                        <p class="rc-category-desc">Unclean toilets, foul smell, or sanitation issues in washrooms.</p>
+                    </a>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-6">
+                    <a href="submit-complaint.html?cat=Coach%20Cleaning" class="rc-category-card">
+                        <div class="rc-category-icon"><i class="fas fa-broom"></i></div>
+                        <h3 class="rc-category-title">Coach Cleaning</h3>
+                        <p class="rc-category-desc">Dirty floors, dirty vestibules, or coach aisle debris.</p>
+                    </a>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-6">
+                    <a href="submit-complaint.html?cat=Dirty%20Seats" class="rc-category-card">
+                        <div class="rc-category-icon"><i class="fas fa-couch"></i></div>
+                        <h3 class="rc-category-title">Dirty Seats</h3>
+                        <p class="rc-category-desc">Stained berths, dusty seat upholstery, or dirty linen/curtains.</p>
+                    </a>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-6">
+                    <a href="submit-complaint.html?cat=Water%20Not%20Available" class="rc-category-card">
+                        <div class="rc-category-icon"><i class="fas fa-faucet-drip"></i></div>
+                        <h3 class="rc-category-title">Water Availability</h3>
+                        <p class="rc-category-desc">No running water supply in coach lavatories or washbasins.</p>
+                    </a>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-6">
+                    <a href="submit-complaint.html?cat=AC%20Not%20Working" class="rc-category-card">
+                        <div class="rc-category-icon"><i class="fas fa-snowflake"></i></div>
+                        <h3 class="rc-category-title">AC Not Working</h3>
+                        <p class="rc-category-desc">Air conditioning cooling failure or temperature malfunction.</p>
+                    </a>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-6">
+                    <a href="submit-complaint.html?cat=Fan%20Not%20Working" class="rc-category-card">
+                        <div class="rc-category-icon"><i class="fas fa-fan"></i></div>
+                        <h3 class="rc-category-title">Fan Not Working</h3>
+                        <p class="rc-category-desc">Ceiling fan non-functional, slow speed, or noisy fan motor.</p>
+                    </a>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-6">
+                    <a href="submit-complaint.html?cat=Lights%20Not%20Working" class="rc-category-card">
+                        <div class="rc-category-icon"><i class="fas fa-lightbulb"></i></div>
+                        <h3 class="rc-category-title">Broken Lights</h3>
+                        <p class="rc-category-desc">Reading lights, aisle lighting, or lavatory light failures.</p>
+                    </a>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-6">
+                    <a href="submit-complaint.html?cat=Broken%20Windows" class="rc-category-card">
+                        <div class="rc-category-icon"><i class="fas fa-window-maximize"></i></div>
+                        <h3 class="rc-category-title">Broken Windows</h3>
+                        <p class="rc-category-desc">Cracked window glass, latch mechanism failure, or loose blinds.</p>
+                    </a>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-6">
+                    <a href="submit-complaint.html?cat=Dustbin%20Overflow" class="rc-category-card">
+                        <div class="rc-category-icon"><i class="fas fa-trash-alt"></i></div>
+                        <h3 class="rc-category-title">Dustbin Overflow</h3>
+                        <p class="rc-category-desc">Coach dustbins filled to capacity needing immediate emptying.</p>
+                    </a>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-6">
+                    <a href="submit-complaint.html?cat=Plumbing%20Issues" class="rc-category-card">
+                        <div class="rc-category-icon"><i class="fas fa-wrench"></i></div>
+                        <h3 class="rc-category-title">Plumbing Issues</h3>
+                        <p class="rc-category-desc">Leaking faucets, jammed flush valve, or blocked drainage.</p>
+                    </a>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-6">
+                    <a href="submit-complaint.html?cat=Electrical%20Issues" class="rc-category-card">
+                        <div class="rc-category-icon"><i class="fas fa-bolt"></i></div>
+                        <h3 class="rc-category-title">Electrical Issues</h3>
+                        <p class="rc-category-desc">Mobile charging sockets dead, wiring sparks, or switchboards faulty.</p>
+                    </a>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-6">
+                    <a href="submit-complaint.html?cat=Other" class="rc-category-card">
+                        <div class="rc-category-icon"><i class="fas fa-triangle-exclamation"></i></div>
+                        <h3 class="rc-category-title">Other Issues</h3>
+                        <p class="rc-category-desc">Berth chain looseness, sliding door jams, or miscellaneous faults.</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="rc-footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-5">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <div class="rc-logo-badge" style="width: 36px; height: 36px;">
+                            <i class="fas fa-train-subway"></i>
+                        </div>
+                        <span class="text-white fw-bold fs-5">RailCare</span>
+                    </div>
+                    <p class="small text-secondary mb-3">
+                        Smart Train Coach Cleanliness and Maintenance Complaint Management System. Engineered for real-time passenger grievance redressal and transparent staff resolution.
+                    </p>
+                </div>
+                <div class="col-lg-3 col-6">
+                    <h5>Quick Links</h5>
+                    <ul class="rc-footer-links">
+                        <li><a href="track.html">Track Complaint</a></li>
+                        <li><a href="submit-complaint.html">Lodge Complaint</a></li>
+                        <li><a href="login.html">Login Portal</a></li>
+                        <li><a href="about.html">About Architecture</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-6">
+                    <h5>Live Portals</h5>
+                    <ul class="rc-footer-links">
+                        <li><a href="passenger-dashboard.html"><i class="fas fa-user me-2 text-primary"></i>Passenger Dashboard</a></li>
+                        <li><a href="staff-dashboard.html"><i class="fas fa-id-badge me-2 text-warning"></i>Staff Dashboard</a></li>
+                        <li><a href="admin-dashboard.html"><i class="fas fa-shield-alt me-2 text-danger"></i>Admin Dashboard</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="rc-footer-bottom text-center">
+                &copy; 2026 RailCare Portal. Complete C# ASP.NET Core &amp; Web Platform.
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

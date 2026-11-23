@@ -1,0 +1,98 @@
+@{
+    ViewData["Title"] = "Contact & Help - RailCare Support Desk";
+}
+
+<div class="container py-5">
+    <div class="text-center max-w-700 mx-auto mb-5">
+        <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill fw-semibold mb-2">Student Project Support</span>
+        <h2 class="fw-bold text-navy">RailCare Help Desk &amp; Inquiries</h2>
+        <p class="text-muted">Have questions regarding our academic prototype or coach management workflow? Reach out below.</p>
+    </div>
+
+    <!-- Official Advisory Alert -->
+    <div class="alert alert-warning border-0 shadow-sm p-4 rounded-4 mb-5 d-flex gap-3 align-items-center">
+        <div class="text-warning fs-2"><i class="fas fa-triangle-exclamation"></i></div>
+        <div>
+            <h5 class="fw-bold text-dark mb-1">Important Passenger Advisory: Official Indian Railways Helpline Notice</h5>
+            <p class="small text-secondary mb-0">
+                <strong>RailCare is an educational software development project</strong> created for academic demonstration. If you are currently on a train facing a critical life-safety, security, medical, or national railway emergency, please dial the official Indian Railways Single Integrated Helpline: <strong>139</strong> (All-India toll-free) or contact the nearest Train Ticket Examiner (TTE) / Railway Protection Force (RPF) escort.
+            </p>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Contact Form -->
+        <div class="col-lg-7">
+            <div class="card border-0 shadow-sm p-4 rounded-4 bg-white">
+                <h4 class="fw-bold text-navy mb-3"><i class="fas fa-paper-plane text-primary me-2"></i>Send Support Query</h4>
+                <form asp-controller="Home" asp-action="ContactSubmit" method="post">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Full Name <span class="text-danger">*</span></label>
+                            <input type="text" name="fullName" class="form-control" placeholder="e.g. Rahul Sharma" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Email Address <span class="text-danger">*</span></label>
+                            <input type="email" name="email" class="form-control" placeholder="e.g. rahul@example.com" required />
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Inquiry Subject <span class="text-danger">*</span></label>
+                            <input type="text" name="subject" class="form-control" placeholder="e.g. Query regarding Coach Cleanliness API or Ticket Tracking" required />
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Message Details <span class="text-danger">*</span></label>
+                            <textarea name="message" class="form-control" rows="5" placeholder="Write your message or feedback regarding the RailCare platform..." required></textarea>
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn rc-btn-accent px-4 py-2 fw-semibold">
+                                <i class="fas fa-envelope-circle-check me-2"></i>Submit Message
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Academic Desk Info -->
+        <div class="col-lg-5">
+            <div class="card border-0 shadow-sm p-4 rounded-4 bg-white h-100">
+                <h4 class="fw-bold text-navy mb-3"><i class="fas fa-circle-info text-primary me-2"></i>Developer &amp; Desk Information</h4>
+
+                <div class="d-flex gap-3 mb-4">
+                    <div class="rounded-circle bg-light d-flex align-items-center justify-content-center text-primary" style="width: 44px; height: 44px;">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div>
+                        <div class="fw-bold text-dark">Academic Email Contact</div>
+                        <div class="small text-muted">support@railcare-project.local</div>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-3 mb-4">
+                    <div class="rounded-circle bg-light d-flex align-items-center justify-content-center text-success" style="width: 44px; height: 44px;">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <div>
+                        <div class="fw-bold text-dark">Architecture Demonstration</div>
+                        <div class="small text-muted">Final Year Computer Science &amp; IT Engineering Capstone</div>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-3 mb-4">
+                    <div class="rounded-circle bg-light d-flex align-items-center justify-content-center text-warning" style="width: 44px; height: 44px;">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <div>
+                        <div class="fw-bold text-dark">Local Server Environment</div>
+                        <div class="small text-muted">C# ASP.NET Core MVC with SQL Server &amp; EF Core</div>
+                    </div>
+                </div>
+
+                <div class="p-3 rounded-3 bg-light border small text-secondary mt-auto">
+                    <div class="fw-bold text-dark mb-1"><i class="fas fa-lightbulb text-warning me-1"></i> Quick Tip:</div>
+                    Looking to test staff or administrative workflows? Use the seeded credentials provided in the login page or project README.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

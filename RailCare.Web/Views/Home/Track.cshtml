@@ -1,0 +1,235 @@
+@model RailCare.Web.ViewModels.ComplaintTrackingViewModel
+@{
+    ViewData["Title"] = "Track Complaint - Real-Time Grievance Timeline";
+}
+
+<div class="container py-5">
+    <div class="text-center max-w-700 mx-auto mb-4">
+        <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill fw-semibold mb-2">Live Status Tracking</span>
+        <h2 class="fw-bold text-navy">Track Your Coach Grievance</h2>
+        <p class="text-muted">Enter your unique RailCare Complaint ID to view the complete audit trail and on-board staff status.</p>
+    </div>
+
+    <!-- Search Input Box -->
+    <div class="row justify-content-center mb-5">
+        <div class="col-lg-7">
+            <div class="card border-0 shadow-sm p-3 rounded-4 bg-white">
+                <form asp-controller="Home" asp-action="TrackSubmit" method="post" class="d-flex gap-2">
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-0"><i class="fas fa-ticket text-primary"></i></span>
+                        <input type="text" name="complaintNumber" value="@Model.SearchQuery" class="form-control form-control-lg border-0 bg-light" placeholder="Enter Complaint ID (e.g. RC-202611-00101)" required />
+                    </div>
+                    <button type="submit" class="btn rc-btn-accent px-4 py-2 fw-semibold">
+                        <i class="fas fa-magnifying-glass me-1"></i>Track
+                    </button>
+                </form>
+            </div>
+            <div class="d-flex justify-content-between px-3 mt-2 text-muted small">
+                <span><i class="fas fa-lightbulb text-warning me-1"></i> Try sample IDs:</span>
+                <div>
+                    <a asp-action="Track" asp-route-complaintNumber="RC-202611-00101" class="text-decoration-none badge bg-light text-dark border me-1">RC-202611-00101</a>
+                    <a asp-action="Track" asp-route-complaintNumber="RC-202611-00102" class="text-decoration-none badge bg-light text-dark border">RC-202611-00102</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (Model.Searched)
+    {
+        @if (Model.Complaint != null)
+        {
+            var c = Model.Complaint;
+            var statusBadgeClass = c.Status switch
+            {
+                ComplaintStatus.Submitted => "badge-status-submitted",
+                ComplaintStatus.UnderReview => "badge-status-underreview",
+                ComplaintStatus.AssignedToStaff => "badge-status-assignedtostaff",
+                ComplaintStatus.InProgress => "badge-status-inprogress",
+                ComplaintStatus.Resolved => "badge-status-resolved",
+                ComplaintStatus.Closed => "badge-status-closed",
+                ComplaintStatus.Rejected => "badge-status-rejected",
+                _ => "bg-secondary"
+            };
+
+            var priorityBadgeClass = c.Priority switch
+            {
+                ComplaintPriority.Low => "badge-priority-low",
+                ComplaintPriority.Medium => "badge-priority-medium",
+                ComplaintPriority.High => "badge-priority-high",
+                ComplaintPriority.Emergency => "badge-priority-emergency",
+                _ => "bg-secondary"
+            };
+
+            <div class="row g-4">
+                <!-- Summary Card -->
+                <div class="col-lg-5">
+                    <div class="card border-0 shadow-sm rounded-4 h-100 p-4 bg-white">
+                        <div class="d-flex justify-content-between align-items-start mb-3 pb-3 border-bottom">
+                            <div>
+                                <span class="badge @priorityBadgeClass mb-1">@c.Priority Priority</span>
+                                <h4 class="fw-bold text-navy mb-0">@c.ComplaintNumber</h4>
+                            </div>
+                            <span class="badge @statusBadgeClass fs-6 px-3 py-2 rounded-pill">
+                                @c.Status
+                            </span>
+                        </div>
+
+                        <div class="mb-4">
+                            <h6 class="text-muted text-uppercase small fw-bold mb-2">Category</h6>
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="rounded-circle bg-light d-flex align-items-center justify-content-center text-primary" style="width: 36px; height: 36px;">
+                                    <i class="fas @c.Category.IconClass"></i>
+                                </div>
+                                <span class="fw-bold fs-6">@c.Category.Name</span>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <h6 class="text-muted text-uppercase small fw-bold mb-2">Train &amp; Seat Details</h6>
+                            <div class="p-3 rounded-3 bg-light border small">
+                                <div class="row g-2">
+                                    <div class="col-6"><span class="text-muted">Train:</span> <strong class="d-block">@c.TrainNumber - @c.TrainName</strong></div>
+                                    <div class="col-6"><span class="text-muted">Coach / Berth:</span> <strong class="d-block text-primary fs-6">@c.CoachNumber / Seat @c.SeatBerthNumber</strong></div>
+                                    <div class="col-6"><span class="text-muted">Route:</span> <strong class="d-block">@c.BoardingStation &rarr; @c.DestinationStation</strong></div>
+                                    <div class="col-6"><span class="text-muted">Journey Date:</span> <strong class="d-block">@c.JourneyDate.ToString("dd MMM yyyy")</strong></div>
+                                    @if (!string.IsNullOrWhiteSpace(c.PnrNumber))
+                                    {
+                                        <div class="col-12"><span class="text-muted">PNR Number:</span> <strong>@c.PnrNumber</strong></div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <h6 class="text-muted text-uppercase small fw-bold mb-2">Issue Description</h6>
+                            <p class="text-secondary small bg-light p-3 rounded-3 mb-0">@c.Description</p>
+                        </div>
+
+                        <div class="mb-3">
+                            <h6 class="text-muted text-uppercase small fw-bold mb-2">Assigned Escort Staff</h6>
+                            @if (c.CurrentAssignedStaff != null)
+                            {
+                                <div class="d-flex align-items-center gap-3 p-3 rounded-3 bg-success bg-opacity-10 border border-success border-opacity-25">
+                                    <div class="rounded-circle bg-success text-white d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                        <i class="fas fa-user-check"></i>
+                                    </div>
+                                    <div>
+                                        <div class="fw-bold text-dark">@c.CurrentAssignedStaff.User.FullName</div>
+                                        <div class="small text-muted">@c.CurrentAssignedStaff.Designation (@c.CurrentAssignedStaff.Department)</div>
+                                    </div>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="p-3 rounded-3 bg-warning bg-opacity-10 border border-warning border-opacity-25 text-warning-emphasis small">
+                                    <i class="fas fa-hourglass-half me-1"></i> Under control room triage. Staff will be allocated shortly.
+                                </div>
+                            }
+                        </div>
+
+                        @if (c.Images.Any())
+                        {
+                            <div>
+                                <h6 class="text-muted text-uppercase small fw-bold mb-2">Attached Photographs</h6>
+                                <div class="rc-image-preview-container">
+                                    @foreach (var img in c.Images)
+                                    {
+                                        <div class="rc-image-preview-item">
+                                            <a href="@img.FilePath" target="_blank" title="View Full Photo">
+                                                <img src="@img.FilePath" alt="Photo" />
+                                            </a>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <!-- Visual Progress Timeline -->
+                <div class="col-lg-7">
+                    <div class="card border-0 shadow-sm rounded-4 h-100 p-4 bg-white">
+                        <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom">
+                            <h5 class="fw-bold text-navy mb-0"><i class="fas fa-timeline text-primary me-2"></i>Status Progression Timeline</h5>
+                            <span class="small text-muted">Total Events: @c.StatusHistories.Count</span>
+                        </div>
+
+                        <div class="rc-timeline">
+                            @foreach (var history in c.StatusHistories)
+                            {
+                                var itemClass = history.NewStatus == ComplaintStatus.Resolved ? "resolved" : 
+                                               history.NewStatus == ComplaintStatus.Rejected ? "rejected" : "";
+
+                                <div class="rc-timeline-item @itemClass">
+                                    <div class="rc-timeline-marker">
+                                        @if (history.NewStatus == ComplaintStatus.Resolved)
+                                        {
+                                            <i class="fas fa-check"></i>
+                                        }
+                                        else if (history.NewStatus == ComplaintStatus.Rejected)
+                                        {
+                                            <i class="fas fa-times"></i>
+                                        }
+                                        else if (history.NewStatus == ComplaintStatus.InProgress)
+                                        {
+                                            <i class="fas fa-wrench"></i>
+                                        }
+                                        else if (history.NewStatus == ComplaintStatus.AssignedToStaff)
+                                        {
+                                            <i class="fas fa-user"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fas fa-circle-dot"></i>
+                                        }
+                                    </div>
+                                    <div class="rc-timeline-content">
+                                        <div class="d-flex justify-content-between align-items-start mb-1">
+                                            <span class="fw-bold text-dark fs-6">
+                                                @history.NewStatus
+                                            </span>
+                                            <span class="rc-timeline-time">
+                                                <i class="far fa-clock me-1"></i>@history.ChangedAt.ToString("dd MMM yyyy, hh:mm tt")
+                                            </span>
+                                        </div>
+                                        <div class="small text-primary fw-semibold mb-2">
+                                            <i class="fas fa-user-circle me-1"></i>@history.ChangedByName (@history.ChangedByRole)
+                                        </div>
+                                        <p class="text-secondary small mb-0">
+                                            @(history.Remarks ?? "Status updated.")
+                                        </p>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+
+                        @if (c.Feedbacks.Any())
+                        {
+                            var f = c.Feedbacks.First();
+                            <div class="mt-4 p-3 rounded-3 bg-light border">
+                                <div class="d-flex align-items-center justify-content-between mb-2">
+                                    <span class="fw-bold text-dark small"><i class="fas fa-star text-warning me-1"></i>Passenger Feedback Rating</span>
+                                    <div class="text-warning small">
+                                        @for (int i = 1; i <= 5; i++)
+                                        {
+                                            <i class="fas fa-star @(i <= f.Rating ? "" : "text-muted opacity-25")"></i>
+                                        }
+                                    </div>
+                                </div>
+                                <p class="text-muted small mb-0 fst-italic">"@f.Comments"</p>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-warning text-center p-4 rounded-4 shadow-sm border-0">
+                <i class="fas fa-triangle-exclamation fa-2x mb-2 text-warning"></i>
+                <h5 class="fw-bold">Complaint Not Found</h5>
+                <p class="mb-0">@Model.ErrorMessage</p>
+            </div>
+        }
+    }
+</div>

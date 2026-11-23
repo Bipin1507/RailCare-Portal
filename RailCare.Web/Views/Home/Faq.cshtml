@@ -1,0 +1,82 @@
+@{
+    ViewData["Title"] = "FAQs - Frequently Asked Questions";
+}
+
+<div class="container py-5">
+    <div class="text-center max-w-700 mx-auto mb-5">
+        <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill fw-semibold mb-2">Help Center</span>
+        <h2 class="fw-bold text-navy">Frequently Asked Questions</h2>
+        <p class="text-muted">Find quick answers to common questions about RailCare services and operations.</p>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+            <div class="accordion shadow-sm rounded-4" id="faqPageAccordion">
+                <div class="accordion-item border-0 border-bottom">
+                    <h2 class="accordion-header" id="faq1">
+                        <button class="accordion-button fw-bold py-3" type="button" data-bs-toggle="collapse" data-bs-target="#c1">
+                            How do I register a complaint without creating an account?
+                        </button>
+                    </h2>
+                    <div id="c1" class="accordion-collapse collapse show" data-bs-parent="#faqPageAccordion">
+                        <div class="accordion-body text-secondary">
+                            To ensure complaint authenticity and track progress, passenger accounts are protected by secure ASP.NET Core Identity authentication. Quick registration takes less than 30 seconds with your email and phone number. Once logged in, your ticket history remains permanently accessible.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item border-0 border-bottom">
+                    <h2 class="accordion-header" id="faq2">
+                        <button class="accordion-button collapsed fw-bold py-3" type="button" data-bs-toggle="collapse" data-bs-target="#c2">
+                            Can I upload photographs of dirty toilets or broken electrical switches?
+                        </button>
+                    </h2>
+                    <div id="c2" class="accordion-collapse collapse" data-bs-parent="#faqPageAccordion">
+                        <div class="accordion-body text-secondary">
+                            Yes! Our submission module accepts up to 3 photographs in JPG, JPEG, and PNG formats (up to 5MB each). Live image preview allows you to verify photo clarity before lodging the grievance.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item border-0 border-bottom">
+                    <h2 class="accordion-header" id="faq3">
+                        <button class="accordion-button collapsed fw-bold py-3" type="button" data-bs-toggle="collapse" data-bs-target="#c3">
+                            What happens after a complaint is submitted?
+                        </button>
+                    </h2>
+                    <div id="c3" class="accordion-collapse collapse" data-bs-parent="#faqPageAccordion">
+                        <div class="accordion-body text-secondary">
+                            The system assigns a unique reference code (e.g., <code>RC-202611-00101</code>). The control room or administrative controller reviews the ticket and assigns it to the on-duty On-Board Housekeeping Staff (OBHS) or train electrical technician. You receive status updates and can track progress in real time.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item border-0 border-bottom">
+                    <h2 class="accordion-header" id="faq4">
+                        <button class="accordion-button collapsed fw-bold py-3" type="button" data-bs-toggle="collapse" data-bs-target="#c4">
+                            How do staff members receive and update assigned complaints?
+                        </button>
+                    </h2>
+                    <div id="c4" class="accordion-collapse collapse" data-bs-parent="#faqPageAccordion">
+                        <div class="accordion-body text-secondary">
+                            Railway staff have a dedicated mobile-responsive portal. They log in with their credentials, view assigned coach numbers, review passenger notes and photos, add work progress updates, and mark the complaint resolved once physical sanitation or repair is complete.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item border-0">
+                    <h2 class="accordion-header" id="faq5">
+                        <button class="accordion-button collapsed fw-bold py-3" type="button" data-bs-toggle="collapse" data-bs-target="#c5">
+                            Is passenger feedback monitored by railway management?
+                        </button>
+                    </h2>
+                    <div id="c5" class="accordion-collapse collapse" data-bs-parent="#faqPageAccordion">
+                        <div class="accordion-body text-secondary">
+                            Yes. Every resolved ticket prompts the passenger to submit a 1 to 5 star rating with comments. These metrics feed into the Administrator Reports &amp; Analytics dashboard to monitor staff performance, coach quality, and resolution turnaround times.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

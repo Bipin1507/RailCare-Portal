@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Staff Portal - RailCare Maintenance</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/railcare.css" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg rc-navbar sticky-top">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    <div class="rc-logo-badge"><i class="fas fa-train-subway"></i></div>
+                    <div><div class="lh-1">RailCare</div><small class="d-block text-light opacity-75" style="font-size: 0.65rem;">Your Comfort, Our Responsibility</small></div>
+                </a>
+                <div class="ms-auto d-flex align-items-center gap-3">
+                    <span class="badge bg-warning text-dark px-3 py-1 fw-bold">Rajesh Sharma (RS-1001)</span>
+                    <a href="login.html" class="btn btn-outline-light btn-sm"><i class="fas fa-sign-out-alt me-1"></i>Logout</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container py-4">
+        <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
+            <div>
+                <h2 class="fw-bold text-navy mb-0">Officer Rajesh Sharma (Housekeeping Lead)</h2>
+                <div class="small text-muted">Northern Railway - New Delhi Division</div>
+            </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-md-4">
+                <div class="rc-stat-card">
+                    <div><div class="rc-stat-val text-primary">5</div><div class="rc-stat-label">Total Assigned</div></div>
+                    <div class="rc-stat-icon blue"><i class="fas fa-tasks"></i></div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="rc-stat-card">
+                    <div><div class="rc-stat-val text-warning">1</div><div class="rc-stat-label">In Progress</div></div>
+                    <div class="rc-stat-icon orange"><i class="fas fa-spinner fa-spin"></i></div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="rc-stat-card">
+                    <div><div class="rc-stat-val text-success">4</div><div class="rc-stat-label">Resolved</div></div>
+                    <div class="rc-stat-icon green"><i class="fas fa-circle-check"></i></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm rounded-4 bg-white overflow-hidden">
+            <div class="card-header bg-white border-0 py-3 px-4">
+                <h5 class="fw-bold text-navy mb-0">Assigned Coach Complaints Queue</h5>
+            </div>
+            <div class="table-responsive">
+                <table class="table rc-table align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Complaint ID</th>
+                            <th>Train &amp; Coach</th>
+                            <th>Category</th>
+                            <th>Passenger</th>
+                            <th>Status</th>
+                            <th class="text-end">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>RC-202611-00104</strong></td>
+                            <td>12301 Howrah Rajdhani (Coach A1, Seat 19)</td>
+                            <td><i class="fas fa-faucet-drip text-primary me-1"></i> Water Not Available</td>
+                            <td>Ananya Iyer</td>
+                            <td><span class="badge badge-status-assignedtostaff">AssignedToStaff</span></td>
+                            <td class="text-end"><button class="btn btn-sm btn-primary" onclick="alert('Work status updated to In-Progress!'); this.innerText='Updated';">Update Status</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

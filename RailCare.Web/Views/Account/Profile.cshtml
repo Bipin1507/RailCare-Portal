@@ -1,0 +1,110 @@
+@model RailCare.Web.ViewModels.UserProfileViewModel
+@{
+    ViewData["Title"] = "User Profile & Account Settings";
+}
+
+<div class="container py-5">
+    <div class="row g-4 justify-content-center">
+        <!-- Profile Overview Card -->
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm rounded-4 p-4 text-center bg-white">
+                <div class="rounded-circle bg-primary bg-opacity-10 text-primary mx-auto d-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px; font-size: 2.25rem;">
+                    @Model.FullName.Substring(0, 1)
+                </div>
+                <h4 class="fw-bold text-navy mb-1">@Model.FullName</h4>
+                <p class="text-muted small mb-3">@Model.Email</p>
+
+                <div class="mb-4">
+                    <span class="badge @(Model.Role == "Administrator" ? "bg-danger" : Model.Role == "RailwayStaff" ? "bg-warning text-dark" : "bg-primary") px-3 py-2 rounded-pill fs-6">
+                        @Model.Role
+                    </span>
+                </div>
+
+                <div class="p-3 rounded-3 bg-light text-start small mb-3">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Member Since:</span>
+                        <strong>@Model.MemberSince.ToString("dd MMM yyyy")</strong>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Total Complaints:</span>
+                        <strong>@Model.TotalComplaints</strong>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span class="text-muted">Account Status:</span>
+                        <span class="text-success fw-bold"><i class="fas fa-check-circle me-1"></i>Active</span>
+                    </div>
+                </div>
+
+                <form asp-controller="Account" asp-action="Logout" method="post">
+                    <button type="submit" class="btn btn-outline-danger w-100 btn-sm">
+                        <i class="fas fa-sign-out-alt me-1"></i>Sign Out
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Edit Profile & Change Password -->
+        <div class="col-lg-7">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white mb-4">
+                <h5 class="fw-bold text-navy mb-3 pb-2 border-bottom"><i class="fas fa-user-edit text-primary me-2"></i>Edit Profile Details</h5>
+                <form asp-controller="Account" asp-action="UpdateProfile" method="post">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Full Name</label>
+                            <input asp-for="FullName" class="form-control" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Email Address (Read-Only)</label>
+                            <input asp-for="Email" class="form-control bg-light" readonly />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Mobile Number</label>
+                            <input asp-for="PhoneNumber" class="form-control" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Gender</label>
+                            <select asp-for="Gender" class="form-select">
+                                <option value="">-- Unspecified --</option>
+                                <option value="1">Male</option>
+                                <option value="2">Female</option>
+                                <option value="3">Other</option>
+                                <option value="4">Prefer not to say</option>
+                            </select>
+                        </div>
+                        <div class="col-12 text-end">
+                            <button type="submit" class="btn rc-btn-accent px-4 py-2">
+                                <i class="fas fa-save me-1"></i>Save Changes
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Change Password -->
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
+                <h5 class="fw-bold text-navy mb-3 pb-2 border-bottom"><i class="fas fa-lock text-primary me-2"></i>Change Account Password</h5>
+                <form asp-controller="Account" asp-action="ChangePassword" method="post">
+                    <div class="row g-3">
+                        <div class="col-md-12">
+                            <label class="form-label">Current Password</label>
+                            <input type="password" name="OldPassword" class="form-control" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">New Password</label>
+                            <input type="password" name="NewPassword" class="form-control" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Confirm New Password</label>
+                            <input type="password" name="ConfirmPassword" class="form-control" required />
+                        </div>
+                        <div class="col-12 text-end">
+                            <button type="submit" class="btn btn-outline-primary px-4 py-2">
+                                <i class="fas fa-key me-1"></i>Update Password
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

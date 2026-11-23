@@ -1,0 +1,99 @@
+@model RailCare.Web.ViewModels.LoginViewModel
+@{
+    ViewData["Title"] = "User Login - RailCare Portal";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-5 col-md-7">
+            <!-- Demo Credentials Quick Pill Box -->
+            <div class="card border-0 shadow-sm rounded-4 p-3 mb-4 bg-light border border-primary border-opacity-25">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                    <span class="small fw-bold text-navy"><i class="fas fa-key text-warning me-1"></i> Quick Demo Roles (Click to Auto-Fill)</span>
+                    <span class="badge bg-primary">Project Testing</span>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                    <button type="button" class="btn btn-sm btn-outline-danger fw-semibold quick-login" data-email="admin@railcare.gov.in" data-pass="Admin@RailCare2026!">
+                        <i class="fas fa-user-shield me-1"></i>Admin
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-warning text-dark fw-semibold quick-login" data-email="staff.rajesh@railcare.gov.in" data-pass="Staff@RailCare2026!">
+                        <i class="fas fa-id-badge me-1"></i>Staff (Housekeeping)
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-info text-dark fw-semibold quick-login" data-email="staff.priya@railcare.gov.in" data-pass="Staff@RailCare2026!">
+                        <i class="fas fa-bolt me-1"></i>Staff (Electrical)
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-primary fw-semibold quick-login" data-email="passenger.rohit@gmail.com" data-pass="Passenger@RailCare2026!">
+                        <i class="fas fa-user me-1"></i>Passenger
+                    </button>
+                </div>
+            </div>
+
+            <!-- Login Card -->
+            <div class="card border-0 shadow-sm rounded-4 p-4 p-sm-5 bg-white">
+                <div class="text-center mb-4">
+                    <div class="rc-logo-badge mx-auto mb-3" style="width: 48px; height: 48px;">
+                        <i class="fas fa-train-subway fa-lg"></i>
+                    </div>
+                    <h3 class="fw-bold text-navy">Welcome Back</h3>
+                    <p class="text-muted small">Sign in to your RailCare portal account</p>
+                </div>
+
+                <form asp-controller="Account" asp-action="Login" asp-route-returnUrl="@ViewData["ReturnUrl"]" method="post">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger small py-2 mb-3"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label"></label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-end-0"><i class="fas fa-envelope text-muted"></i></span>
+                            <input asp-for="Email" id="loginEmail" class="form-control border-start-0" placeholder="name@domain.com or username" required autocomplete="username" />
+                        </div>
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <label asp-for="Password" class="form-label mb-0"></label>
+                            <a href="#" class="small text-decoration-none text-primary" onclick="alert('For project presentation, password reset uses default seeded credentials: Admin@RailCare2026!, Staff@RailCare2026!, or Passenger@RailCare2026!.'); return false;">Forgot Password?</a>
+                        </div>
+                        <div class="input-group mt-1">
+                            <span class="input-group-text bg-light border-end-0"><i class="fas fa-lock text-muted"></i></span>
+                            <input asp-for="Password" id="loginPassword" type="password" class="form-control border-start-0 border-end-0" placeholder="Enter password" required autocomplete="current-password" />
+                            <button type="button" class="btn btn-outline-secondary rc-password-toggle border-start-0" data-target="loginPassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <span asp-validation-for="Password" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-4 d-flex justify-content-between align-items-center">
+                        <div class="form-check">
+                            <input asp-for="RememberMe" class="form-check-input" id="rememberMeCheck" />
+                            <label class="form-check-label small" for="rememberMeCheck">Remember this session</label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn rc-btn-accent w-100 py-2 fw-semibold mb-3">
+                        <i class="fas fa-sign-in-alt me-2"></i>Sign In
+                    </button>
+
+                    <div class="text-center small text-muted">
+                        Do not have an account? 
+                        <a asp-controller="Account" asp-action="Register" class="text-primary fw-bold text-decoration-none">Register as Passenger</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.querySelectorAll('.quick-login').forEach(btn => {
+            btn.addEventListener('click', function () {
+                document.getElementById('loginEmail').value = this.getAttribute('data-email');
+                document.getElementById('loginPassword').value = this.getAttribute('data-pass');
+            });
+        });
+    </script>
+}

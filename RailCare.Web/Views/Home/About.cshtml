@@ -1,0 +1,119 @@
+@{
+    ViewData["Title"] = "About RailCare - Project Overview & Objectives";
+}
+
+<div class="container py-5">
+    <!-- Header -->
+    <div class="text-center max-w-700 mx-auto mb-5">
+        <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill fw-semibold mb-2">Project Architecture &amp; Mission</span>
+        <h2 class="fw-bold text-navy">Smart Train Coach Cleanliness &amp; Maintenance Complaint Management System</h2>
+        <p class="text-muted">An enterprise-grade, student-developed grievance redressal portal engineered for the modern Indian Railways ecosystem.</p>
+    </div>
+
+    <!-- Objectives & Importance -->
+    <div class="row g-4 mb-5">
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm p-4 rounded-4 h-100 bg-white">
+                <div class="rounded-circle bg-primary bg-opacity-10 text-primary d-inline-flex align-items-center justify-content-center mb-3" style="width: 50px; height: 50px;">
+                    <i class="fas fa-bullseye fa-lg"></i>
+                </div>
+                <h4 class="fw-bold text-navy mb-3">Project Objectives</h4>
+                <p class="text-secondary">
+                    The primary objective of <strong>RailCare</strong> is to bridge the communication latency between on-board train travellers and railway maintenance depots. By digitizing ticket intake, coach geotargeting, and escort staff task allocation, RailCare ensures:
+                </p>
+                <ul class="text-secondary small">
+                    <li class="mb-2"><strong>Zero Paperwork:</strong> End-to-end digital lifecycle from issue logging to verified sign-off.</li>
+                    <li class="mb-2"><strong>Accountable Escalations:</strong> Clear assignment to specific railway escort supervisors with timestamped tracking.</li>
+                    <li class="mb-2"><strong>Passenger Empowerment:</strong> Real-time public tracking timeline and transparent closure verification with rating metrics.</li>
+                    <li class="mb-2"><strong>Operational Intelligence:</strong> Administrative dashboards and Chart.js analytics highlighting coach failure patterns.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm p-4 rounded-4 h-100 bg-white">
+                <div class="rounded-circle bg-success bg-opacity-10 text-success d-inline-flex align-items-center justify-content-center mb-3" style="width: 50px; height: 50px;">
+                    <i class="fas fa-hand-holding-heart fa-lg"></i>
+                </div>
+                <h4 class="fw-bold text-navy mb-3">Importance of Cleanliness &amp; Safety</h4>
+                <p class="text-secondary">
+                    Cleanliness on Indian trains is directly tied to passenger health, hygiene, and journey comfort. Over 23 million passengers travel by train daily in India. Ensuring hygienic coaches and safe mechanical systems is paramount:
+                </p>
+                <ul class="text-secondary small">
+                    <li class="mb-2"><strong>Disease Prevention:</strong> Timely toilet sanitation and waste evacuation prevents microbial hazards.</li>
+                    <li class="mb-2"><strong>Passenger Safety:</strong> Quick repair of broken window latches, electrical switchboards, or berth chains prevents onboard injuries.</li>
+                    <li class="mb-2"><strong>Senior Citizen Comfort:</strong> Functioning air conditioning and unblocked washroom taps provide dignified travel.</li>
+                    <li class="mb-2"><strong>National Railway Reputation:</strong> High cleanliness standards bolster public trust and elevate global rail perception.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Technology Stack Specifications -->
+    <div class="card border-0 shadow-sm p-4 rounded-4 mb-5 bg-white">
+        <h4 class="fw-bold text-navy mb-4"><i class="fas fa-microchip text-primary me-2"></i>Technical Architecture &amp; Implementation Details</h4>
+        <div class="row g-4">
+            <div class="col-md-3 col-sm-6">
+                <div class="p-3 rounded-3 bg-light border">
+                    <div class="fw-bold text-dark mb-1"><i class="fab fa-microsoft text-primary me-2"></i>Backend Engine</div>
+                    <div class="small text-muted">C# 13, ASP.NET Core MVC (.NET 11 / .NET 8+), Visual Studio 2022 compatibility</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="p-3 rounded-3 bg-light border">
+                    <div class="fw-bold text-dark mb-1"><i class="fas fa-database text-danger me-2"></i>Database &amp; ORM</div>
+                    <div class="small text-muted">Microsoft SQL Server Express &amp; LocalDB with Entity Framework Core 11</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="p-3 rounded-3 bg-light border">
+                    <div class="fw-bold text-dark mb-1"><i class="fas fa-user-shield text-success me-2"></i>Security &amp; Auth</div>
+                    <div class="small text-muted">ASP.NET Core Identity, PBKDF2 Password Hashing, CSRF anti-forgery, Role-Based Access</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="p-3 rounded-3 bg-light border">
+                    <div class="fw-bold text-dark mb-1"><i class="fab fa-bootstrap text-info me-2"></i>Frontend UI</div>
+                    <div class="small text-muted">HTML5, CSS3, JavaScript ES6, Bootstrap 5.3, Font Awesome 6, Chart.js 4.4</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Role Based Architecture Matrix -->
+    <div class="card border-0 shadow-sm p-4 rounded-4 bg-white">
+        <h4 class="fw-bold text-navy mb-4"><i class="fas fa-users-gear text-primary me-2"></i>Three-Tier Role-Based Security Matrix</h4>
+        <div class="table-responsive">
+            <table class="table rc-table mb-0">
+                <thead>
+                    <tr>
+                        <th>Role</th>
+                        <th>Target User Group</th>
+                        <th>Accessible Features</th>
+                        <th>Key Operations</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="badge bg-info text-dark">Passenger</span></td>
+                        <td>Train travellers &amp; ticket holders</td>
+                        <td>Personal Dashboard, Lodge Complaint, Photo Upload, Track Ticket, Feedback Rating, Notifications</td>
+                        <td>Lodge grievances with train/coach/berth data, view progress, rate resolved tickets.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge bg-warning text-dark">Railway Staff</span></td>
+                        <td>On-Board Housekeeping Staff (OBHS), Electricians, Maintenance Engineers</td>
+                        <td>Staff Dashboard, Assigned Complaints Queue, Photographic Evidence Inspector, Status History Updater</td>
+                        <td>Inspect assigned complaints, update progress remarks, mark tickets as Resolved.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge bg-danger">Administrator</span></td>
+                        <td>Divisional Railway Managers &amp; Operations Supervisors</td>
+                        <td>Executive Dashboard, All Complaints, Staff Allocations, Priority Management, Category Config, Chart.js Analytics</td>
+                        <td>Allocate staff, monitor average resolution times, generate monthly analytics reports.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

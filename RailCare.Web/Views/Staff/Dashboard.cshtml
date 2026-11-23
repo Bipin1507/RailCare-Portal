@@ -1,0 +1,165 @@
+@model RailCare.Web.ViewModels.StaffDashboardViewModel
+@{
+    ViewData["Title"] = "Railway Staff Portal";
+}
+
+<div class="container py-4">
+    <!-- Header -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3 mb-4 pb-3 border-bottom">
+        <div>
+            <div class="d-flex align-items-center gap-2 mb-1">
+                <span class="badge bg-warning text-dark px-3 py-1 fw-bold">Railway Escort Staff</span>
+                <span class="text-muted small">Employee ID: <strong>@Model.EmployeeCode</strong></span>
+            </div>
+            <h2 class="fw-bold text-navy mb-0">Officer @Model.StaffName</h2>
+            <div class="small text-muted">@Model.Designation — @Model.Department (@Model.StationOrZone)</div>
+        </div>
+        <div class="d-flex gap-2">
+            <a asp-action="AssignedComplaints" class="btn rc-btn-accent shadow-sm">
+                <i class="fas fa-clipboard-check me-1"></i>View All Assigned Tasks
+            </a>
+            <a asp-controller="Account" asp-action="Profile" class="btn btn-outline-secondary">
+                <i class="fas fa-id-card me-1"></i>My Profile
+            </a>
+        </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="rc-stat-card">
+                <div>
+                    <div class="rc-stat-val text-primary">@Model.TotalAssigned</div>
+                    <div class="rc-stat-label">Total Assigned</div>
+                </div>
+                <div class="rc-stat-icon blue">
+                    <i class="fas fa-tasks"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="rc-stat-card">
+                <div>
+                    <div class="rc-stat-val text-warning">@Model.PendingOrActiveCount</div>
+                    <div class="rc-stat-label">Active / In Progress</div>
+                </div>
+                <div class="rc-stat-icon orange">
+                    <i class="fas fa-spinner fa-spin"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="rc-stat-card">
+                <div>
+                    <div class="rc-stat-val text-success">@Model.ResolvedCount</div>
+                    <div class="rc-stat-label">Completed / Resolved</div>
+                </div>
+                <div class="rc-stat-icon green">
+                    <i class="fas fa-circle-check"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Assigned Complaints Table -->
+    <div class="card border-0 shadow-sm rounded-4 bg-white overflow-hidden">
+        <div class="card-header bg-white border-0 py-3 px-4 d-flex justify-content-between align-items-center">
+            <div>
+                <h5 class="fw-bold text-navy mb-0">Assigned Coach Complaints Queue</h5>
+                <small class="text-muted">Tickets allocated by the control room requiring your inspection or maintenance</small>
+            </div>
+            <a asp-action="AssignedComplaints" class="btn btn-sm btn-outline-primary">Manage Full Queue</a>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table rc-table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Complaint ID</th>
+                        <th>Train &amp; Coach</th>
+                        <th>Category</th>
+                        <th>Priority</th>
+                        <th>Passenger</th>
+                        <th>Status</th>
+                        <th class="text-end">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.AssignedComplaints.Any())
+                    {
+                        @foreach (var item in Model.AssignedComplaints)
+                        {
+                            var statusClass = item.Status switch
+                            {
+                                ComplaintStatus.Submitted => "badge-status-submitted",
+                                ComplaintStatus.UnderReview => "badge-status-underreview",
+                                ComplaintStatus.AssignedToStaff => "badge-status-assignedtostaff",
+                                ComplaintStatus.InProgress => "badge-status-inprogress",
+                                ComplaintStatus.Resolved => "badge-status-resolved",
+                                ComplaintStatus.Closed => "badge-status-closed",
+                                ComplaintStatus.Rejected => "badge-status-rejected",
+                                _ => "bg-secondary"
+                            };
+
+                            var priorityClass = item.Priority switch
+                            {
+                                ComplaintPriority.Low => "badge-priority-low",
+                                ComplaintPriority.Medium => "badge-priority-medium",
+                                ComplaintPriority.High => "badge-priority-high",
+                                ComplaintPriority.Emergency => "badge-priority-emergency",
+                                _ => "bg-secondary"
+                            };
+
+                            <tr>
+                                <td>
+                                    <a asp-action="ComplaintDetail" asp-route-id="@item.Id" class="fw-bold text-navy text-decoration-none">
+                                        @item.ComplaintNumber
+                                    </a>
+                                    @if (item.ImageCount > 0)
+                                    {
+                                        <small class="text-muted d-block"><i class="fas fa-camera text-primary me-1"></i>@item.ImageCount photo(s)</small>
+                                    }
+                                </td>
+                                <td>
+                                    <div class="fw-semibold">@item.TrainNumber (@item.TrainName)</div>
+                                    <span class="badge bg-primary">Coach @item.CoachNumber</span>
+                                    <span class="small text-muted ms-1">Seat @item.SeatBerthNumber</span>
+                                </td>
+                                <td>
+                                    <span class="d-flex align-items-center gap-1">
+                                        <i class="fas @item.CategoryIcon text-primary small"></i>
+                                        <span>@item.CategoryName</span>
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="badge @priorityClass">@item.Priority</span>
+                                </td>
+                                <td>
+                                    <span class="small text-dark fw-semibold">@item.PassengerName</span>
+                                </td>
+                                <td>
+                                    <span class="badge @statusClass">@item.Status</span>
+                                </td>
+                                <td class="text-end">
+                                    <a asp-action="ComplaintDetail" asp-route-id="@item.Id" class="btn btn-sm btn-primary px-3">
+                                        <i class="fas fa-wrench me-1"></i>Update Work
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center py-5 text-muted">
+                                <i class="fas fa-clipboard-check fa-3x mb-3 text-success opacity-50"></i>
+                                <h6 class="fw-bold">No active complaints assigned</h6>
+                                <p class="small mb-0">You are all caught up! New coach complaints will appear here when assigned by the division control room.</p>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

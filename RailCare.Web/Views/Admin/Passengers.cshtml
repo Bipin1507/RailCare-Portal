@@ -1,0 +1,80 @@
+@model RailCare.Web.ViewModels.PassengerManagementViewModel
+@{
+    ViewData["Title"] = "Manage Registered Passengers";
+}
+
+<div class="container py-4">
+    <!-- Header -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3 mb-4 pb-3 border-bottom">
+        <div>
+            <h2 class="fw-bold text-navy mb-1"><i class="fas fa-users text-primary me-2"></i>Registered Travellers Directory</h2>
+            <p class="text-muted small mb-0">Monitor verified passenger accounts, complaints logged, and account status</p>
+        </div>
+        <a asp-action="Dashboard" class="btn btn-outline-secondary btn-sm">
+            <i class="fas fa-arrow-left me-1"></i>Admin Dashboard
+        </a>
+    </div>
+
+    <!-- Passengers Table -->
+    <div class="card border-0 shadow-sm rounded-4 bg-white overflow-hidden">
+        <div class="table-responsive">
+            <table class="table rc-table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Passenger Name</th>
+                        <th>Email Address</th>
+                        <th>Mobile Number</th>
+                        <th>Gender</th>
+                        <th>Registered Date</th>
+                        <th>Complaints Filed</th>
+                        <th>Account Status</th>
+                        <th class="text-end">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var p in Model.Passengers)
+                    {
+                        <tr>
+                            <td>
+                                <div class="fw-bold text-navy">@p.FullName</div>
+                            </td>
+                            <td>
+                                <span>@p.Email</span>
+                            </td>
+                            <td>
+                                <span class="small">@(p.PhoneNumber ?? "—")</span>
+                            </td>
+                            <td>
+                                <span class="badge bg-light text-dark border">@(p.Gender?.ToString() ?? "Not specified")</span>
+                            </td>
+                            <td>
+                                <small class="text-muted">@p.CreatedAt.ToString("dd MMM yyyy")</small>
+                            </td>
+                            <td>
+                                <span class="badge bg-primary bg-opacity-10 text-primary">@p.Complaints.Count Complaints</span>
+                            </td>
+                            <td>
+                                @if (p.IsActive)
+                                {
+                                    <span class="badge bg-success"><i class="fas fa-check-circle me-1"></i>Active</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger"><i class="fas fa-ban me-1"></i>Suspended</span>
+                                }
+                            </td>
+                            <td class="text-end">
+                                <form asp-action="ToggleUserStatus" method="post" class="d-inline">
+                                    <input type="hidden" name="userId" value="@p.Id" />
+                                    <button type="submit" class="btn btn-sm @(p.IsActive ? "btn-outline-danger" : "btn-outline-success")">
+                                        <i class="fas @(p.IsActive ? "fa-user-lock" : "fa-user-check") me-1"></i>@(p.IsActive ? "Suspend" : "Activate")
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

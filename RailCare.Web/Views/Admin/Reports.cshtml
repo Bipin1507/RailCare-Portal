@@ -1,0 +1,274 @@
+@model RailCare.Web.ViewModels.ReportsAnalyticsViewModel
+@{
+    ViewData["Title"] = "Reports & Analytics - Operational Intelligence";
+}
+
+<div class="container py-4">
+    <!-- Header -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3 mb-4 pb-3 border-bottom">
+        <div>
+            <h2 class="fw-bold text-navy mb-1"><i class="fas fa-chart-pie text-primary me-2"></i>Reports &amp; Operational Analytics</h2>
+            <p class="text-muted small mb-0">Evaluate coach failure trends, resolution efficiency, and maintenance crew performance</p>
+        </div>
+        <a asp-action="Dashboard" class="btn btn-outline-secondary btn-sm">
+            <i class="fas fa-arrow-left me-1"></i>Admin Dashboard
+        </a>
+    </div>
+
+    <!-- Date Range Filter Card -->
+    <div class="card border-0 shadow-sm rounded-4 p-4 mb-4 bg-white">
+        <form method="get" class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label small text-muted">From Date</label>
+                <input type="date" name="startDate" value="@(Model.StartDate?.ToString("yyyy-MM-dd"))" class="form-control" />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label small text-muted">To Date</label>
+                <input type="date" name="endDate" value="@(Model.EndDate?.ToString("yyyy-MM-dd"))" class="form-control" />
+            </div>
+            <div class="col-md-4 d-flex gap-2">
+                <button type="submit" class="btn rc-btn-accent w-100 py-2">
+                    <i class="fas fa-filter me-1"></i>Filter Analytics
+                </button>
+                @if (Model.StartDate.HasValue || Model.EndDate.HasValue)
+                {
+                    <a asp-action="Reports" class="btn btn-outline-secondary py-2" title="Clear Date Filter">
+                        <i class="fas fa-undo"></i>
+                    </a>
+                }
+            </div>
+        </form>
+    </div>
+
+    <!-- Summary Statistics in Range -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="rc-stat-card">
+                <div>
+                    <div class="rc-stat-val text-primary">@Model.TotalComplaintsInRange</div>
+                    <div class="rc-stat-label">Complaints in Range</div>
+                </div>
+                <div class="rc-stat-icon blue"><i class="fas fa-filter"></i></div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="rc-stat-card">
+                <div>
+                    <div class="rc-stat-val text-success">@Model.ResolvedInRange</div>
+                    <div class="rc-stat-label">Resolved in Range</div>
+                </div>
+                <div class="rc-stat-icon green"><i class="fas fa-circle-check"></i></div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="rc-stat-card">
+                <div>
+                    <div class="rc-stat-val text-dark">@Model.AverageResolutionHours <span class="fs-6 fw-normal text-muted">hrs</span></div>
+                    <div class="rc-stat-label">Average Resolution Turnaround</div>
+                </div>
+                <div class="rc-stat-icon blue"><i class="fas fa-stopwatch"></i></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4 Interactive Charts -->
+    <div class="row g-4 mb-4">
+        <!-- 1. Category Breakdown -->
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
+                <h5 class="fw-bold text-navy mb-3"><i class="fas fa-chart-pie text-primary me-2"></i>Complaints by Category</h5>
+                <div style="position: relative; height: 300px;">
+                    <canvas id="categoryChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Status Breakdown -->
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
+                <h5 class="fw-bold text-navy mb-3"><i class="fas fa-chart-column text-success me-2"></i>Status Breakdown</h5>
+                <div style="position: relative; height: 300px;">
+                    <canvas id="statusChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Monthly Trends -->
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
+                <h5 class="fw-bold text-navy mb-3"><i class="fas fa-chart-line text-warning me-2"></i>Monthly Complaint Inflow</h5>
+                <div style="position: relative; height: 300px;">
+                    <canvas id="monthlyChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Priority Breakdown -->
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
+                <h5 class="fw-bold text-navy mb-3"><i class="fas fa-fire text-danger me-2"></i>Severity Priority Breakdown</h5>
+                <div style="position: relative; height: 300px;">
+                    <canvas id="priorityChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Staff Performance Table -->
+    <div class="card border-0 shadow-sm rounded-4 bg-white overflow-hidden mb-4">
+        <div class="card-header bg-white border-0 py-3 px-4">
+            <h5 class="fw-bold text-navy mb-0"><i class="fas fa-medal text-warning me-2"></i>Railway Escort Staff Performance Overview</h5>
+            <small class="text-muted">Resolution efficiency and passenger star ratings per staff member</small>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table rc-table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Staff Member</th>
+                        <th>Employee ID</th>
+                        <th>Department</th>
+                        <th>Assigned Tasks</th>
+                        <th>Resolved Tasks</th>
+                        <th>Resolution Rate</th>
+                        <th>Avg Passenger Rating</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.StaffPerformance.Any())
+                    {
+                        @foreach (var sp in Model.StaffPerformance)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="fw-bold text-navy">@sp.StaffName</div>
+                                </td>
+                                <td>
+                                    <span class="badge bg-light text-dark border">@sp.EmployeeCode</span>
+                                </td>
+                                <td>@sp.Department</td>
+                                <td><span class="badge bg-primary">@sp.AssignedCount</span></td>
+                                <td><span class="badge bg-success">@sp.ResolvedCount</span></td>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div class="progress flex-grow-1" style="height: 6px;">
+                                            <div class="progress-bar bg-success" style="width: @sp.ResolutionRate%;"></div>
+                                        </div>
+                                        <span class="small fw-bold">@sp.ResolutionRate%</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    @if (sp.AverageRating > 0)
+                                    {
+                                        <span class="text-warning fw-bold">
+                                            <i class="fas fa-star me-1"></i>@sp.AverageRating <small class="text-muted fw-normal">/ 5</small>
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted small">No ratings yet</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center py-4 text-muted">No staff performance data available.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Category Chart
+            new Chart(document.getElementById('categoryChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.CategoryLabels)),
+                    datasets: [{
+                        data: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.CategoryCounts)),
+                        backgroundColor: ['#1e40af', '#3b82f6', '#0284c7', '#0d9488', '#16a34a', '#eab308', '#ea580c', '#dc2626'],
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'right' } }
+                }
+            });
+
+            // Status Chart
+            new Chart(document.getElementById('statusChart'), {
+                type: 'bar',
+                data: {
+                    labels: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.StatusLabels)),
+                    datasets: [{
+                        label: 'Tickets',
+                        data: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.StatusCounts)),
+                        backgroundColor: '#16a34a',
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: { y: { beginAtZero: true, ticks: { precision: 0 } } },
+                    plugins: { legend: { display: false } }
+                }
+            });
+
+            // Monthly Trend Chart
+            new Chart(document.getElementById('monthlyChart'), {
+                type: 'line',
+                data: {
+                    labels: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.MonthlyLabels)),
+                    datasets: [{
+                        label: 'Monthly Volume',
+                        data: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.MonthlyCounts)),
+                        borderColor: '#f59e0b',
+                        backgroundColor: 'rgba(245, 158, 11, 0.1)',
+                        fill: true,
+                        tension: 0.3,
+                        pointBackgroundColor: '#f59e0b',
+                        pointRadius: 5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+                }
+            });
+
+            // Priority Chart
+            new Chart(document.getElementById('priorityChart'), {
+                type: 'polarArea',
+                data: {
+                    labels: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.PriorityLabels)),
+                    datasets: [{
+                        data: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.PriorityCounts)),
+                        backgroundColor: [
+                            'rgba(148, 163, 184, 0.7)',
+                            'rgba(59, 130, 246, 0.7)',
+                            'rgba(249, 115, 22, 0.7)',
+                            'rgba(220, 38, 38, 0.7)'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false
+                }
+            });
+        });
+    </script>
+}
