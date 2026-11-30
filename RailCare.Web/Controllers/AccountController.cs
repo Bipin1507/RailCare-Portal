@@ -45,6 +45,11 @@ namespace RailCare.Web.Controllers
         {
             ViewData["ReturnUrl"] = returnUrl;
 
+            if (!model.AcceptTerms)
+            {
+                ModelState.AddModelError(nameof(model.AcceptTerms), "You must accept the RailCare Terms and Conditions to proceed.");
+            }
+
             if (!ModelState.IsValid)
             {
                 return View(model);

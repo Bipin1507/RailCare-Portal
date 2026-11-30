@@ -34,7 +34,6 @@ namespace RailCare.Web.ViewModels
         [Compare("Password", ErrorMessage = "Password and confirmation password do not match.")]
         public string ConfirmPassword { get; set; } = string.Empty;
 
-        [Range(typeof(bool), "true", "true", ErrorMessage = "You must accept the RailCare Terms and Conditions to proceed.")]
         [Display(Name = "I accept the RailCare Passenger Terms and Privacy Policy")]
         public bool AcceptTerms { get; set; }
     }
