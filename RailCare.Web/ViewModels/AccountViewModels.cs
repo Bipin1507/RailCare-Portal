@@ -4,7 +4,7 @@ using RailCare.Web.Models.Enums;
 
 namespace RailCare.Web.ViewModels
 {
-    [AttributeUsage(AttributeTargets.Property, AllowMultiple = false)]
+    [AttributeUsage(AttributeTargets.Property)]
     public sealed class MustBeTrueAttribute : ValidationAttribute, IClientModelValidator
     {
         public override bool IsValid(object? value) => value is bool b && b;

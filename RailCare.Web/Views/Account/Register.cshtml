@@ -108,21 +108,26 @@
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
     <script>
-        (function ($) {
-            if ($.validator && $.validator.unobtrusive) {
-                $.validator.addMethod('mustbetrue', function (value, element) {
-                    return element.checked;
-                });
-                $.validator.unobtrusive.adapters.addBool('mustbetrue');
+        if (window.jQuery && $.validator && $.validator.unobtrusive) {
+            $.validator.addMethod("mustbetrue", function (value, element) {
+                return element.checked === true;
+            });
+            $.validator.unobtrusive.adapters.addBool("mustbetrue");
 
-                var $form = $('#termsCheck').closest('form');
-                $form.removeData('validator').removeData('unobtrusiveValidation');
-                $.validator.unobtrusive.parse($form);
+            $(function () {
+                var $terms = $('#termsCheck');
+                var $form = $terms.closest('form');
+                if ($form.length) {
+                    $form.removeData('validator').removeData('unobtrusiveValidation');
+                    $.validator.unobtrusive.parse($form);
+                }
 
-                $('#termsCheck').on('change', function () {
-                    $(this).valid();
+                $terms.on('change', function () {
+                    if ($form.data('validator')) {
+                        $(this).valid();
+                    }
                 });
-            }
-        })(jQuery);
+            });
+        }
     </script>
 }
