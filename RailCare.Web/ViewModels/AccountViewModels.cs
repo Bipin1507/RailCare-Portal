@@ -1,8 +1,21 @@
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 using RailCare.Web.Models.Enums;
 
 namespace RailCare.Web.ViewModels
 {
+    [AttributeUsage(AttributeTargets.Property, AllowMultiple = false)]
+    public sealed class MustBeTrueAttribute : ValidationAttribute, IClientModelValidator
+    {
+        public override bool IsValid(object? value) => value is bool b && b;
+
+        public void AddValidation(ClientModelValidationContext context)
+        {
+            context.Attributes.TryAdd("data-val", "true");
+            context.Attributes.TryAdd("data-val-mustbetrue", FormatErrorMessage(context.ModelMetadata.GetDisplayName()));
+        }
+    }
+
     public class RegisterViewModel
     {
         [Required(ErrorMessage = "Full Name is required.")]
@@ -33,6 +46,10 @@ namespace RailCare.Web.ViewModels
         [Display(Name = "Confirm Password")]
         [Compare("Password", ErrorMessage = "Password and confirmation password do not match.")]
         public string ConfirmPassword { get; set; } = string.Empty;
+
+        [MustBeTrue(ErrorMessage = "You must accept the RailCare Terms and Conditions to proceed.")]
+        [Display(Name = "I accept the RailCare Passenger Terms and Privacy Policy")]
+        public bool AcceptTerms { get; set; }
     }
 
     public class LoginViewModel

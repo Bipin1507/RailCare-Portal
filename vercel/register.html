@@ -79,6 +79,13 @@
                                 </div>
                             </div>
                         </div>
+                        <div class="mb-4 form-check">
+                            <input type="checkbox" class="form-check-input" id="termsCheck" />
+                            <label class="form-check-label small" for="termsCheck">
+                                I accept the <a href="#" class="text-primary text-decoration-none" onclick="alert('Passenger Terms: All grievances submitted must reflect genuine coach conditions. Fake or abusive tickets may lead to account deactivation.'); return false;">RailCare Passenger Terms</a> &amp; Privacy Policy.
+                            </label>
+                            <span id="termsError" class="text-danger small d-none mt-1">You must accept the RailCare Terms and Conditions to proceed.</span>
+                        </div>
                         <button type="submit" class="btn rc-btn-accent w-100 py-2 fw-semibold mb-3">
                             <i class="fas fa-user-check me-2"></i>Complete Registration
                         </button>
@@ -94,6 +101,19 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="js/railcare.js"></script>
     <script>
+        const termsCheck = document.getElementById('termsCheck');
+        const termsError = document.getElementById('termsError');
+
+        termsCheck.addEventListener('change', function () {
+            if (this.checked) {
+                termsError.classList.add('d-none');
+                termsError.classList.remove('d-block');
+            } else {
+                termsError.classList.remove('d-none');
+                termsError.classList.add('d-block');
+            }
+        });
+
         function handleRegister(e) {
             e.preventDefault();
             const fullName = document.getElementById('regName').value.trim();
@@ -102,6 +122,15 @@
             const password = document.getElementById('regPass').value;
             const confirmPass = document.getElementById('regConfirmPass').value;
             const errorBox = document.getElementById('regError');
+
+            if (!termsCheck.checked) {
+                termsError.classList.remove('d-none');
+                termsError.classList.add('d-block');
+                return;
+            }
+
+            termsError.classList.add('d-none');
+            termsError.classList.remove('d-block');
 
             if (password !== confirmPass) {
                 errorBox.textContent = 'Password and confirmation password do not match.';
