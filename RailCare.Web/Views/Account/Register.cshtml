@@ -83,14 +83,6 @@
                         </div>
                     </div>
 
-                    <div class="mb-4 form-check">
-                        <input asp-for="AcceptTerms" class="form-check-input" id="termsCheck" required />
-                        <label class="form-check-label small" for="termsCheck">
-                            I accept the <a href="#" class="text-primary text-decoration-none" onclick="alert('Passenger Terms: All grievances submitted must reflect genuine coach conditions. Fake or abusive tickets may lead to account deactivation.'); return false;">RailCare Passenger Terms</a> &amp; Privacy Policy.
-                        </label>
-                        <span asp-validation-for="AcceptTerms" class="text-danger small d-block"></span>
-                    </div>
-
                     <button type="submit" class="btn rc-btn-accent w-100 py-2 fw-semibold mb-3">
                         <i class="fas fa-user-check me-2"></i>Complete Registration
                     </button>
