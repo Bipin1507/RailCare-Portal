@@ -577,3 +577,13 @@ main {
     border-top: 1px solid rgba(255, 255, 255, 0.1);
     font-size: 0.85rem;
 }
+
+/* Hide empty ASP.NET validation summary boxes */
+.validation-summary-valid {
+    display: none !important;
+}
+
+.validation-summary-errors ul {
+    margin-bottom: 0;
+    padding-left: 1.25rem;
+}

@@ -1,65 +1,18 @@
 {
   "version": 2,
-  "public": true,
-  "cleanUrls": true,
-  "builds": [
-    {
-      "src": "vercel/**",
-      "use": "@vercel/static"
-    }
-  ],
-  "routes": [
-    {
-      "src": "/css/(.*)",
-      "dest": "/vercel/css/$1"
-    },
-    {
-      "src": "/js/(.*)",
-      "dest": "/vercel/js/$1"
-    },
-    {
-      "src": "/",
-      "dest": "/vercel/index.html"
-    },
-    {
-      "src": "/track",
-      "dest": "/vercel/track.html"
-    },
-    {
-      "src": "/login",
-      "dest": "/vercel/login.html"
-    },
-    {
-      "src": "/register",
-      "dest": "/vercel/register.html"
-    },
-    {
-      "src": "/submit-complaint",
-      "dest": "/vercel/submit-complaint.html"
-    },
-    {
-      "src": "/passenger-dashboard",
-      "dest": "/vercel/passenger-dashboard.html"
-    },
-    {
-      "src": "/staff-dashboard",
-      "dest": "/vercel/staff-dashboard.html"
-    },
-    {
-      "src": "/admin-dashboard",
-      "dest": "/vercel/admin-dashboard.html"
-    },
-    {
-      "src": "/about",
-      "dest": "/vercel/about.html"
-    },
-    {
-      "src": "/contact",
-      "dest": "/vercel/contact.html"
-    },
-    {
-      "src": "/(.*)",
-      "dest": "/vercel/$1"
-    }
+  "rewrites": [
+    { "source": "/", "destination": "/vercel/index.html" },
+    { "source": "/login", "destination": "/vercel/login.html" },
+    { "source": "/register", "destination": "/vercel/register.html" },
+    { "source": "/track", "destination": "/vercel/track.html" },
+    { "source": "/submit-complaint", "destination": "/vercel/submit-complaint.html" },
+    { "source": "/passenger-dashboard", "destination": "/vercel/passenger-dashboard.html" },
+    { "source": "/staff-dashboard", "destination": "/vercel/staff-dashboard.html" },
+    { "source": "/admin-dashboard", "destination": "/vercel/admin-dashboard.html" },
+    { "source": "/about", "destination": "/vercel/about.html" },
+    { "source": "/contact", "destination": "/vercel/contact.html" },
+    { "source": "/css/:path*", "destination": "/vercel/css/:path*" },
+    { "source": "/js/:path*", "destination": "/vercel/js/:path*" },
+    { "source": "/:file.html", "destination": "/vercel/:file.html" }
   ]
 }

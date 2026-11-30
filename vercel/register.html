@@ -9,6 +9,31 @@
     <link rel="stylesheet" href="css/railcare.css" />
 </head>
 <body>
+    <header>
+        <nav class="navbar navbar-expand-lg rc-navbar sticky-top">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    <div class="rc-logo-badge"><i class="fas fa-train-subway"></i></div>
+                    <div><div class="lh-1">RailCare</div><small class="d-block text-light opacity-75" style="font-size: 0.65rem;">Your Comfort, Our Responsibility</small></div>
+                </a>
+                <button class="navbar-toggler text-white border-0" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="collapse navbar-collapse" id="nav">
+                    <ul class="navbar-nav me-auto ms-lg-3">
+                        <li class="nav-item"><a class="nav-link" href="index.html"><i class="fas fa-home me-1"></i>Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="track.html"><i class="fas fa-satellite-dish me-1"></i>Track Complaint</a></li>
+                        <li class="nav-item"><a class="nav-link" href="about.html"><i class="fas fa-info-circle me-1"></i>About Us</a></li>
+                        <li class="nav-item"><a class="nav-link" href="contact.html"><i class="fas fa-envelope me-1"></i>Contact</a></li>
+                    </ul>
+                    <ul class="navbar-nav ms-auto align-items-center">
+                        <li class="nav-item"><a class="nav-link text-white fw-medium" href="login.html"><i class="fas fa-sign-in-alt me-1"></i>Login</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
     <div class="container py-5">
         <div class="row justify-content-center">
             <div class="col-lg-6 col-md-8">
@@ -21,33 +46,41 @@
                         <p class="text-muted small">Create your profile to submit on-board coach complaints and receive progress alerts</p>
                     </div>
 
-                    <form onsubmit="window.location.href='passenger-dashboard.html'; return false;">
+                    <div id="regError" class="alert alert-danger small py-2 mb-3 d-none"></div>
+
+                    <form onsubmit="handleRegister(event)">
                         <div class="mb-3">
                             <label class="form-label">Full Name</label>
-                            <input type="text" class="form-control" placeholder="e.g. Rahul Sharma" value="Rohit Kumar" required />
+                            <input type="text" id="regName" class="form-control" placeholder="e.g. Rahul Sharma" required />
                         </div>
                         <div class="row g-3 mb-3">
                             <div class="col-md-7">
                                 <label class="form-label">Email Address</label>
-                                <input type="email" class="form-control" placeholder="name@domain.com" value="passenger.rohit@gmail.com" required />
+                                <input type="email" id="regEmail" class="form-control" placeholder="name@domain.com" required />
                             </div>
                             <div class="col-md-5">
                                 <label class="form-label">Mobile Number</label>
-                                <input type="text" class="form-control" placeholder="10-digit mobile" value="9876543210" required />
+                                <input type="text" id="regPhone" class="form-control" placeholder="10-digit mobile" maxlength="10" required />
                             </div>
                         </div>
                         <div class="row g-3 mb-4">
                             <div class="col-md-6">
                                 <label class="form-label">Password</label>
-                                <input type="password" class="form-control" value="Passenger@RailCare2026!" required />
+                                <div class="input-group">
+                                    <input type="password" id="regPass" class="form-control" placeholder="Min. 6 chars" minlength="6" required />
+                                    <button type="button" class="btn btn-outline-secondary rc-password-toggle" data-target="regPass"><i class="fas fa-eye"></i></button>
+                                </div>
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label">Confirm Password</label>
-                                <input type="password" class="form-control" value="Passenger@RailCare2026!" required />
+                                <div class="input-group">
+                                    <input type="password" id="regConfirmPass" class="form-control" placeholder="Re-type password" minlength="6" required />
+                                    <button type="button" class="btn btn-outline-secondary rc-password-toggle" data-target="regConfirmPass"><i class="fas fa-eye"></i></button>
+                                </div>
                             </div>
                         </div>
                         <div class="mb-4 form-check">
-                            <input type="checkbox" class="form-check-input" id="terms" checked required />
+                            <input type="checkbox" class="form-check-input" id="terms" required />
                             <label class="form-check-label small" for="terms">I accept the RailCare Passenger Terms and Privacy Policy</label>
                         </div>
                         <button type="submit" class="btn rc-btn-accent w-100 py-2 fw-semibold mb-3">
@@ -61,5 +94,37 @@
             </div>
         </div>
     </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/railcare.js"></script>
+    <script>
+        function handleRegister(e) {
+            e.preventDefault();
+            const fullName = document.getElementById('regName').value.trim();
+            const email = document.getElementById('regEmail').value.trim().toLowerCase();
+            const phone = document.getElementById('regPhone').value.trim();
+            const password = document.getElementById('regPass').value;
+            const confirmPass = document.getElementById('regConfirmPass').value;
+            const errorBox = document.getElementById('regError');
+
+            if (password !== confirmPass) {
+                errorBox.textContent = 'Password and confirmation password do not match.';
+                errorBox.classList.remove('d-none');
+                return;
+            }
+
+            const users = JSON.parse(localStorage.getItem('railcare_registered_users') || '[]');
+            if (users.some(u => u.email.toLowerCase() === email)) {
+                errorBox.textContent = 'An account with this email address is already registered.';
+                errorBox.classList.remove('d-none');
+                return;
+            }
+
+            users.push({ fullName, email, phone, password });
+            localStorage.setItem('railcare_registered_users', JSON.stringify(users));
+            localStorage.setItem('railcare_user', JSON.stringify({ email, role: 'Passenger', name: fullName }));
+            window.location.href = 'passenger-dashboard.html';
+        }
+    </script>
 </body>
 </html>
